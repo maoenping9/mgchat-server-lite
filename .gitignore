@@ -1,0 +1,55 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain sensitive data)
+.env
+.env.*
+!.env.example
+
+# Data directory (symlink to external storage)
+data/
+
+# Logs
+*.log
+logs/
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+.nyc_output/
+
+# Build outputs
+dist/
+build/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Test files (optional - remove if you want to include tests)
+test-*.js
+test-*.py
+
+# Trae IDE specific
+.trae/
+
+# Health check service file (systemd specific)
+mgchat-health-check.service

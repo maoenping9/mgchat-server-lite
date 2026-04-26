@@ -1,0 +1,35 @@
+{
+  "storage": {
+    "vectordb": {
+      "name": "context",
+      "backend": "local",
+      "path": "/mnt/mep/mgchat/storage/openviking-data"
+    },
+    "agfs": {
+      "port": 1833,
+      "log_level": "warn",
+      "path": "/mnt/mep/mgchat/storage/openviking-data",
+      "backend": "local"
+    }
+  },
+  "embedding": {
+    "dense": {
+      "provider": "openai",
+      "api_base": "http://localhost:9997/v1",
+      "api_key": "local",
+      "model": "bge-small-zh-v1.5",
+      "dimension": 512
+    }
+  },
+  "vlm": {
+    "provider": "openai",
+    "api_base": "http://localhost:12003/v1",
+    "api_key": "local",
+    "model": "MinMax-M2.5"
+  },
+  "server": {
+    "host": "0.0.0.0",
+    "port": 9622,
+    "cors_origins": ["*"]
+  }
+}

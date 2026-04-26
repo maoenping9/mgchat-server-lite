@@ -1,0 +1,5 @@
+#!/bin/bash
+SKILLHUB_DIR="/mnt/rsdata/mgchat/server-lite/skillhub"
+CLI="$SKILLHUB_DIR/skills_store_cli.py"
+
+exec python3 "$CLI" "$@"

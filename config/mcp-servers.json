@@ -1,0 +1,71 @@
+{
+  "servers": {
+    "searxng": {
+      "enabled": true,
+      "type": "local",
+      "module": "searxng_mcp_server",
+      "description": "本地搜索服务 - 使用SearXNG",
+      "env": {
+        "SEARXNG_URL": "${SEARXNG_URL:-http://localhost:8888}"
+      }
+    },
+    "local_python": {
+      "enabled": true,
+      "type": "local",
+      "module": "local_python_mcp_server",
+      "description": "本地Python执行服务 - 使用SandboxManager",
+      "env": {
+        "PYTHON_PATH": "${PYTHON_PATH:-python3}",
+        "TIMEOUT": "60000",
+        "MAX_MEMORY_MB": "512"
+      }
+    },
+    "reading": {
+      "enabled": true,
+      "type": "local",
+      "module": "reading_mcp_server",
+      "description": "文档阅读服务",
+      "env": {}
+    },
+    "trae": {
+      "enabled": true,
+      "type": "local",
+      "module": "trae_mcp_server",
+      "description": "Trae操作服务 - 连接本地Mac的Trae能力",
+      "env": {
+        "TRAE_MCP_HOST": "${TRAE_MCP_HOST:-localhost}",
+        "TRAE_MCP_PORT": "${TRAE_MCP_PORT:-8766}",
+        "TRAE_MCP_TIMEOUT": "30"
+      }
+    },
+    "local_vision": {
+      "enabled": false,
+      "type": "local",
+      "module": "local_vision_mcp_server",
+      "description": "本地视觉服务 - 使用VLLM/Ollama",
+      "env": {
+        "VLLM_URL": "${VLLM_URL:-http://localhost:8000/v1}",
+        "OLLAMA_URL": "${OLLAMA_URL:-http://localhost:11434}"
+      }
+    },
+    "local_audio": {
+      "enabled": false,
+      "type": "local",
+      "module": "local_audio_mcp_server",
+      "description": "本地音频服务 - 使用Whisper",
+      "env": {
+        "WHISPER_MODEL": "${WHISPER_MODEL:-base}",
+        "WHISPER_PATH": "${WHISPER_PATH:-/mnt/mep/mgchat/rag-anything-venv/bin/whisper}"
+      }
+    },
+    "local_reasoning": {
+      "enabled": false,
+      "type": "local",
+      "module": "local_reasoning_mcp_server",
+      "description": "本地推理服务 - 使用VLLM",
+      "env": {
+        "VLLM_URL": "${VLLM_URL:-http://localhost:8000/v1}"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "mgchat-server-lite",
+  "version": "1.0.0",
+  "description": "MGChat 服务器简版 - 仅保留私聊、群聊、数据库和记忆系统",
+  "main": "src/mgchat-server-lite.js",
+  "scripts": {
+    "start": "node src/mgchat-server-lite.js",
+    "start:all": "./start.sh start",
+    "start:openviking": "./start.sh start-openviking",
+    "stop": "./start.sh stop",
+    "restart": "./start.sh restart",
+    "status": "./start.sh status",
+    "dev": "NODE_ENV=development node src/mgchat-server-lite.js"
+  },
+  "keywords": [
+    "mgchat",
+    "chat",
+    "websocket",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.59.0",
+    "better-sqlite3": "^12.8.0",
+    "cron": "^4.4.0",
+    "cron-parser": "^5.5.0",
+    "dotenv": "^17.3.1",
+    "glob": "^13.0.6",
+    "node-fetch": "^3.3.2",
+    "uuid": "^9.0.0",
+    "ws": "^8.20.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

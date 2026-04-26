@@ -1,0 +1,318 @@
+nohup: 忽略输入
+[单例锁] PID 文件已创建: /tmp/mgchat-server-lite.pid (2191891)
+[2026-03-22T13:15:14.969Z] [INFO] 已加载外部 Claw 配置 {"count":3,"providers":4}
+[2026-03-22T13:15:14.970Z] [INFO] 已加载外部 Claw 配置 {"count":3,"providers":4}
+[SQLiteStore] Database initialized at /mnt/rsdata/mgchat/storage-lite/mgchat-lite.db
+[GroupManager] 从 SQLite 加载了 0 个群聊
+[SQLiteStore] Database initialized at /mnt/rsdata/mgchat/storage-lite/mgchat-lite.db
+[AgentStateManager] 从 SQLite 加载了 9 个智能体状态
+[AgentStateManager] 从 SQLite 加载了 0 个子代理状态
+[CronScheduler] 从存储加载了 0 个任务
+[2026-03-22T13:15:14.976Z] [[INFO] [MCPCONFIG] 已加载配置: 7 个服务器] [object Object]
+[2026-03-22T13:15:14.976Z] [[INFO] [MCPCONFIG] 配置文件监听已启动] [object Object]
+[2026-03-22T13:15:14.976Z] [[INFO] [MCPSERVICEMANAGER] 正在启动服务器: SEARXNG] [object Object]
+[2026-03-22T13:15:14.977Z] [[INFO] [MCP] STARTING SERVER: SEARXNG] [object Object]
+[HealthCheck] Registered: gateway (critical=true)
+[HealthCheck] Registered: memory (critical=false)
+[HealthCheck] Registered: websocket (critical=false)
+[HealthCheck] Registered: agents (critical=false)
+[HealthCheck] Started periodic checks every 30000ms
+[LM2Claw] Initialized 4 LLM providers
+[GatewayClient] Loaded device key for mgchat-lite-ironclaw from /tmp/.device-key-mgchat-lite-ironclaw.json
+[LM2Claw] Gateway connector initialized: ironclaw
+[CheckpointManager] Initialized
+[2026-03-22T13:15:14.985Z] [INFO] 本地 Claw 处理器已初始化，8 个智能体
+[2026-03-22T13:15:14.988Z] [INFO] 历史从VK按需获取，不再启动时批量加载
+[INFO] 代理服务已启动 pid=2191904
+[2026-03-22T13:15:14.995Z] [INFO] MGChat Lite 服务器启动 {"host":"0.0.0.0","port":8015,"dataPath":"/mnt/rsdata/mgchat/storage-lite","pid":2191891}
+[2026-03-22T13:15:14.995Z] [INFO] WebSocket 端点: ws://0.0.0.0:8015
+[2026-03-22T13:15:14.995Z] [INFO] HTTP API: http://0.0.0.0:8015/api/
+[2026-03-22T13:15:14.995Z] [INFO] 前端界面: http://0.0.0.0:8015/
+[SandboxManager] Initialized
+[EvolutionScheduler] Scheduled approval at 07:00
+[EvolutionScheduler] Scheduled approval at 18:00
+[EvolutionScheduler] Scheduled hourly status report
+[EvolutionScheduler] Restored 0 pending directions
+[EvolutionScheduler] Initialized
+[FeishuBridge] Initializing...
+[FeishuBridge] Chat ID: oc_ad277e833195e9780db7a62047d6b2a5
+[info]: [ 'client ready' ]
+[info]: [ 'event-dispatch is ready' ]
+[info]: [
+  '[ws]',
+  'receive events or callbacks through persistent connection only available in self-build & Feishu app, Configured in:\n' +
+    '        Developer Console(开发者后台) \n' +
+    '          ->\n' +
+    '        Events and Callbacks(事件与回调)\n' +
+    '          -> \n' +
+    '        Mode of event/callback subscription(订阅方式)\n' +
+    '          -> \n' +
+    '        Receive events/callbacks through persistent connection(使用 长连接 接收事件/回调)'
+]
+[FeishuBridge] Connected
+[Evolution] System initialized successfully
+[LM2Claw] Evolution system initialized
+[ProxyServer] [2026-03-22T13:15:15.009Z] [ERROR] 未捕获的异常 {"error":"listen EADDRINUSE: address already in use :::8016","stack":"Error: listen EADDRINUSE: address already in use :::8016\n    at Server.setupListenHandle [as _listen2] (node:net:1940:16)\n    at listenInCluster (node:net:1997:12)\n    at Server.listen (node:net:2102:7)\n    at Object.<anonymous> (/mnt/rsdata/mgchat/server-lite/src/server-proxy-lite.js:261:8)\n    at Module._compile (node:internal/modules/cjs/loader:1706:14)\n    at Object..js (node:internal/modules/cjs/loader:1839:10)\n    at Module.load (node:internal/modules/cjs/loader:1441:32)\n    at Function._load (node:internal/modules/cjs/loader:1263:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:328:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)"}
+[WARN] 代理服务已退出 code=0 signal=null
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"54bca21f13f7ea870bb1115a381b33ae"}}
+[GatewayClient] Using IronClaw device.nonce auth
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"run9mmsqxdgmn1s4mi9","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"mgchat-lite","version":"1.0.0","platform":"linux","mode":"cli"
+[GatewayClient] Received: {"type":"res","id":"run9mmsqxdgmn1s4mi9","result":{"agent_name":"ironclaw","features":{"methods":["send","chat.send","message","health"]},"instance_id":"231c21d7-a2f2-4d55-a7a8-b96988546d86","protocol
+[GatewayClient] HelloOk response: {"agent_name":"ironclaw","features":{"methods":["send","chat.send","message","health"]},"instance_id":"231c21d7-a2f2-4d55-a7a8-b96988546d86","protocol":3,"type":"hello-ok"}
+[GatewayClient] Authentication successful, requested scopes: [ 'operator.admin', 'operator.write' ] , granted scopes: []
+[GatewayClient] Allowed methods: [ 'send', 'chat.send', 'message', 'health' ] ...(total: 4 )
+[GatewayClient] Message sending is available (send/chat.send/message in methods)
+[Heartbeat] Started with interval=30000ms, timeout=60000ms, maxMissed=3
+[GatewayClient] Server does not send tick events, skipping tick timeout
+[GatewayClawConnector:ironclaw] Connected to ws://127.0.0.1:3300/api/chat/ws
+[OpenVikingClient] Connected to Python API: http://localhost:9622
+[OpenVikingClient] Python API 客户端初始化完成
+[VoiceHandler] 语音处理器初始化完成
+模块初始化完成
+[GatewayClient] Using provided deviceKeyPair for deviceId: 9b0ba3b6c80a53e03366cd09a6562df07066a7434b38c030267e18614d39aa12
+[2026-03-22T13:15:15.066Z] [INFO] 正在连接 Gateway: Apple OpenClaw (ws://10.10.1.11:17789)
+[GatewayClient] Using provided deviceKeyPair for deviceId: 67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845
+[2026-03-22T13:15:15.067Z] [INFO] 正在连接 Gateway: 9555ES OpenClaw (wss://10.10.1.8:18789)
+[CodeSearch] 加载索引: 89 文件
+[CapabilityRegistry] 能力注册完成: {
+  totalCapabilities: 4,
+  totalAgents: 0,
+  tags: 16,
+  categories: 4,
+  byType: { search: 2, file: 1, agent: 1 },
+  byCategory: { code: 1, web: 1, system: 1, agent: 1 }
+}
+[CodeSearch] 代码搜索引擎初始化完成
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"970dd359-1cd4-4205-9a05-2d2b4d68e140","ts":1774185315087}}
+[GatewayClient] Using OpenClaw device signature auth, deviceId: 67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845
+[GatewayClient] Auth payload: v3|67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845|cli|cli|operator|operator.admin,...
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"7cvt0iwy7bkmn1s4mj5","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e7448
+[GatewayClient] Received: {"type":"res","id":"7cvt0iwy7bkmn1s4mj5","ok":false,"error":{"code":"INVALID_REQUEST","message":"device identity mismatch","details":{"code":"DEVICE_AUTH_DEVICE_ID_MISMATCH","reason":"device-id-mismat
+[GatewayClient] Authentication failed: device identity mismatch
+[GatewayClient] WebSocket closed: 1008 - device identity mismatch
+[Heartbeat] Stopped
+[2026-03-22T13:15:15.090Z] [WARN] Gateway 客户端 9555ES OpenClaw 断开连接 {"code":1008,"reason":{"type":"Buffer","data":[100,101,118,105,99,101,32,105,100,101,110,116,105,116,121,32,109,105,115,109,97,116,99,104]}}
+[GatewayClient] Scheduling reconnect in 1000ms
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"002559c6-8d2f-412b-82ec-5e04e38883c3","ts":1774185314932}}
+[GatewayClient] Using OpenClaw device signature auth, deviceId: 9b0ba3b6c80a53e03366cd09a6562df07066a7434b38c030267e18614d39aa12
+[GatewayClient] Auth payload: v3|9b0ba3b6c80a53e03366cd09a6562df07066a7434b38c030267e18614d39aa12|cli|cli|operator|operator.admin,...
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"rssgy208u28mn1s4mm6","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"9b0ba3b6c80a53e03366cd09a6562df07066a7434b38c030267e18614d39aa
+[GatewayClient] Received: {"type":"res","id":"rssgy208u28mn1s4mm6","ok":true,"payload":{"type":"hello-ok","protocol":3,"server":{"version":"2026.3.13","connId":"03975320-9f1c-4672-8583-dbdc9a6dde5e"},"features":{"methods":["he
+[GatewayClient] HelloOk response: {"type":"hello-ok","protocol":3,"server":{"version":"2026.3.13","connId":"03975320-9f1c-4672-8583-dbdc9a6dde5e"},"features":{"methods":["health","doctor.memory.status","logs.tail","channels.status","channels.logout","status","usage.status","usage.cost","tts.status","tts.providers","tts.enable","tts.disable","tts.convert","tts.setProvider","config.get","config.set","config.apply","config.patch","config.schema","config.schema.lookup","exec.approvals.get","exec.approvals.set","exec.approvals.node.g
+[GatewayClient] Authentication successful, requested scopes: [ 'operator.admin', 'operator.write' ] , granted scopes: [
+  'operator.admin',
+  'operator.read',
+  'operator.write',
+  'operator.approvals',
+  'operator.pairing'
+]
+[GatewayClient] Allowed methods: [
+  'health',
+  'doctor.memory.status',
+  'logs.tail',
+  'channels.status',
+  'channels.logout',
+  'status',
+  'usage.status',
+  'usage.cost',
+  'tts.status',
+  'tts.providers'
+] ...(total: 100 )
+[GatewayClient] Message sending is available (send/chat.send/message in methods)
+[Heartbeat] Started with interval=30000ms, timeout=60000ms, maxMissed=3
+[2026-03-22T13:15:15.330Z] [INFO] Gateway 客户端 Apple OpenClaw 连接成功 {"protocol":3,"server":"2026.3.13"}
+[2026-03-22T13:15:15.330Z] [INFO] Gateway 客户端 Apple OpenClaw 已认证
+[GatewayClient] Received: {"type":"event","event":"health","payload":{"ok":true,"ts":1774185315060,"durationMs":0,"channels":{},"channelOrder":[],"channelLabels":{},"heartbeatSeconds":1800,"defaultAgentId":"main","agents":[{"a
+[2026-03-22T13:15:15.331Z] [INFO] [Gateway] apple-openclaw agents 更新: ["main"]
+[info]: [ '[ws]', 'ws client ready' ]
+[2026-03-22T13:15:15.493Z] [[WARN] [MCP:SEARXNG] ╭────────────────────────────────────────────────────────────────────────────╮
+│                                                                            │
+│        _ __ ___  _____           __  __  _____________    ____    ____     │
+│       _ __ ___ .'____/___ ______/ /_/  |/  / ____/ __ \  |___ \  / __ \    │
+│      _ __ ___ / /_  / __ `/ ___/ __/ /|_/ / /   / /_/ /  ___/ / / / / /    │
+│     _ __ ___ / __/ / /_/ (__  ) /_/ /  / / /___/ ____/  /  __/_/ /_/ /     │
+│    _ __ ___ /_/    \____/____/\__/_/  /_/\____/_/      /_____(*)____/      │
+│                                                                            │
+│                                                                            │
+│                                FASTMCP  2.0                                │
+│                                                                            │
+│                                                                            │
+│                 🖥️ SERVER NAME:     SEARXNG-SEARCH                         │
+│                 📦 TRANSPORT:       STDIO                                  │
+│                                                                            │
+│                 🏎️ FASTMCP VERSION: 2.12.5                                 │
+│                 🤝 MCP SDK VERSION: 1.26.0                                 │
+│                                                                            │
+│                 📚 DOCS:            HTTPS://GOFASTMCP.COM                  │
+│                 🚀 DEPLOY:          HTTPS://FASTMCP.CLOUD                  │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯] [object Object]
+[2026-03-22T13:15:15.494Z] [[WARN] [MCP:SEARXNG] [03/22/26 21:15:15] INFO     STARTING MCP SERVER 'SEARXNG-SEARCH' SERVER.PY:1502
+                             WITH TRANSPORT 'STDIO'] [object Object]
+[2026-03-22T13:15:15.499Z] [[INFO] [MCP] SERVER SEARXNG LOADED 6 TOOLS] [object Object]
+[2026-03-22T13:15:15.499Z] [[INFO] [MCPSERVICEMANAGER] 服务器 SEARXNG 启动成功, 6 个工具] [object Object]
+[2026-03-22T13:15:15.500Z] [[INFO] [MCPSERVICEMANAGER] 正在启动服务器: LOCAL_PYTHON] [object Object]
+[2026-03-22T13:15:15.500Z] [[INFO] [MCP] STARTING SERVER: LOCAL_PYTHON] [object Object]
+[2026-03-22T13:15:16.003Z] [[WARN] [MCP:LOCAL_PYTHON] ╭────────────────────────────────────────────────────────────────────────────╮
+│                                                                            │
+│        _ __ ___  _____           __  __  _____________    ____    ____     │
+│       _ __ ___ .'____/___ ______/ /_/  |/  / ____/ __ \  |___ \  / __ \    │
+│      _ __ ___ / /_  / __ `/ ___/ __/ /|_/ / /   / /_/ /  ___/ / / / / /    │
+│     _ __ ___ / __/ / /_/ (__  ) /_/ /  / / /___/ ____/  /  __/_/ /_/ /     │
+│    _ __ ___ /_/    \____/____/\__/_/  /_/\____/_/      /_____(*)____/      │
+│                                                                            │
+│                                                                            │
+│                                FASTMCP  2.0                                │
+│                                                                            │
+│                                                                            │
+│                 🖥️ SERVER NAME:     LOCAL-PYTHON-EXECUTOR                  │
+│                 📦 TRANSPORT:       STDIO                                  │
+│                                                                            │
+│                 🏎️ FASTMCP VERSION: 2.12.5                                 │
+│                 🤝 MCP SDK VERSION: 1.26.0                                 │
+│                                                                            │
+│                 📚 DOCS:            HTTPS://GOFASTMCP.COM                  │
+│                 🚀 DEPLOY:          HTTPS://FASTMCP.CLOUD                  │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯] [object Object]
+[2026-03-22T13:15:16.004Z] [[WARN] [MCP:LOCAL_PYTHON] [03/22/26 21:15:16] INFO     STARTING MCP SERVER                  SERVER.PY:1502
+                             'LOCAL-PYTHON-EXECUTOR' WITH                       
+                             TRANSPORT 'STDIO'] [object Object]
+[2026-03-22T13:15:16.009Z] [[INFO] [MCP] SERVER LOCAL_PYTHON LOADED 10 TOOLS] [object Object]
+[2026-03-22T13:15:16.010Z] [[INFO] [MCPSERVICEMANAGER] 服务器 LOCAL_PYTHON 启动成功, 10 个工具] [object Object]
+[2026-03-22T13:15:16.010Z] [[INFO] [MCPSERVICEMANAGER] 正在启动服务器: READING] [object Object]
+[2026-03-22T13:15:16.010Z] [[INFO] [MCP] STARTING SERVER: READING] [object Object]
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"b2cf1263-9be4-4fc6-8b42-8ebcf477c1be","ts":1774185316094}}
+[GatewayClient] Using OpenClaw device signature auth, deviceId: 67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845
+[GatewayClient] Auth payload: v3|67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845|cli|cli|operator|operator.admin,...
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"syzcdym2sbmn1s4nb3","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e74484
+[GatewayClient] Received: {"type":"res","id":"syzcdym2sbmn1s4nb3","ok":false,"error":{"code":"INVALID_REQUEST","message":"device identity mismatch","details":{"code":"DEVICE_AUTH_DEVICE_ID_MISMATCH","reason":"device-id-mismatc
+[GatewayClient] Authentication failed: device identity mismatch
+[GatewayClient] WebSocket closed: 1008 - device identity mismatch
+[Heartbeat] Stopped
+[2026-03-22T13:15:16.097Z] [WARN] Gateway 客户端 9555ES OpenClaw 断开连接 {"code":1008,"reason":{"type":"Buffer","data":[100,101,118,105,99,101,32,105,100,101,110,116,105,116,121,32,109,105,115,109,97,116,99,104]}}
+[GatewayClient] Scheduling reconnect in 2000ms
+[2026-03-22T13:15:16.126Z] [INFO] WebSocket 连接: 10.10.1.11
+[2026-03-22T13:15:16.127Z] [INFO] WebSocket 连接: 10.10.1.11
+[2026-03-22T13:15:16.184Z] [INFO] 客户端连接: client-1774185316184-wx3aor4oc {"isBrowser":true,"isUniAi":false}
+[2026-03-22T13:15:16.187Z] [INFO] 客户端连接: client-1774185316187-qgir8uqcs {"isBrowser":true,"isUniAi":false}
+[GatewayClient] Received: {"type":"event","event":"tick","payload":{"ts":1774185316152},"seq":91}
+[GatewayClient] Received: {"type":"event","event":"health","payload":{"ok":true,"ts":1774185316203,"durationMs":0,"channels":{},"channelOrder":[],"channelLabels":{},"heartbeatSeconds":1800,"defaultAgentId":"main","agents":[{"a
+[2026-03-22T13:15:16.461Z] [INFO] [Gateway] apple-openclaw agents 更新: ["main"]
+[2026-03-22T13:15:16.512Z] [[WARN] [MCP:READING] ╭────────────────────────────────────────────────────────────────────────────╮
+│                                                                            │
+│        _ __ ___  _____           __  __  _____________    ____    ____     │
+│       _ __ ___ .'____/___ ______/ /_/  |/  / ____/ __ \  |___ \  / __ \    │
+│      _ __ ___ / /_  / __ `/ ___/ __/ /|_/ / /   / /_/ /  ___/ / / / / /    │
+│     _ __ ___ / __/ / /_/ (__  ) /_/ /  / / /___/ ____/  /  __/_/ /_/ /     │
+│    _ __ ___ /_/    \____/____/\__/_/  /_/\____/_/      /_____(*)____/      │
+│                                                                            │
+│                                                                            │
+│                                FASTMCP  2.0                                │
+│                                                                            │
+│                                                                            │
+│                 🖥️ SERVER NAME:     READING-MCP-SERVER                     │
+│                 📦 TRANSPORT:       STDIO                                  │
+│                                                                            │
+│                 🏎️ FASTMCP VERSION: 2.12.5                                 │
+│                 🤝 MCP SDK VERSION: 1.26.0                                 │
+│                                                                            │
+│                 📚 DOCS:            HTTPS://GOFASTMCP.COM                  │
+│                 🚀 DEPLOY:          HTTPS://FASTMCP.CLOUD                  │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯] [object Object]
+[2026-03-22T13:15:16.513Z] [[WARN] [MCP:READING] [03/22/26 21:15:16] INFO     STARTING MCP SERVER                  SERVER.PY:1502
+                             'READING-MCP-SERVER' WITH TRANSPORT                
+                             'STDIO'] [object Object]
+[2026-03-22T13:15:16.517Z] [[INFO] [MCP] SERVER READING LOADED 1 TOOLS] [object Object]
+[2026-03-22T13:15:16.517Z] [[INFO] [MCPSERVICEMANAGER] 服务器 READING 启动成功, 1 个工具] [object Object]
+[2026-03-22T13:15:16.517Z] [[INFO] [MCPSERVICEMANAGER] 正在启动服务器: TRAE] [object Object]
+[2026-03-22T13:15:16.518Z] [[INFO] [MCP] STARTING SERVER: TRAE] [object Object]
+[2026-03-22T13:15:17.053Z] [[WARN] [MCP:TRAE] ╭────────────────────────────────────────────────────────────────────────────╮
+│                                                                            │
+│        _ __ ___  _____           __  __  _____________    ____    ____     │
+│       _ __ ___ .'____/___ ______/ /_/  |/  / ____/ __ \  |___ \  / __ \    │
+│      _ __ ___ / /_  / __ `/ ___/ __/ /|_/ / /   / /_/ /  ___/ / / / / /    │
+│     _ __ ___ / __/ / /_/ (__  ) /_/ /  / / /___/ ____/  /  __/_/ /_/ /     │
+│    _ __ ___ /_/    \____/____/\__/_/  /_/\____/_/      /_____(*)____/      │
+│                                                                            │
+│                                                                            │
+│                                FASTMCP  2.0                                │
+│                                                                            │
+│                                                                            │
+│                 🖥️ SERVER NAME:     TRAE-OPERATIONS                        │
+│                 📦 TRANSPORT:       STDIO                                  │
+│                                                                            │
+│                 🏎️ FASTMCP VERSION: 2.12.5                                 │
+│                 🤝 MCP SDK VERSION: 1.26.0                                 │
+│                                                                            │
+│                 📚 DOCS:            HTTPS://GOFASTMCP.COM                  │
+│                 🚀 DEPLOY:          HTTPS://FASTMCP.CLOUD                  │
+│                                                                            │
+╰────────────────────────────────────────────────────────────────────────────╯] [object Object]
+[2026-03-22T13:15:17.054Z] [[WARN] [MCP:TRAE] [03/22/26 21:15:17] INFO     STARTING MCP SERVER                  SERVER.PY:1502
+                             'TRAE-OPERATIONS' WITH TRANSPORT                   
+                             'STDIO'] [object Object]
+[2026-03-22T13:15:17.059Z] [[INFO] [MCP] SERVER TRAE LOADED 7 TOOLS] [object Object]
+[2026-03-22T13:15:17.060Z] [[INFO] [MCPSERVICEMANAGER] 服务器 TRAE 启动成功, 7 个工具] [object Object]
+[2026-03-22T13:15:17.060Z] [[INFO] [MCPSERVICEMANAGER] MCP服务管理器初始化完成] [object Object]
+[2026-03-22T13:15:17.060Z] [INFO] [MCP] MCP服务管理器初始化完成
+[2026-03-22T13:15:17.060Z] [INFO] [MCP] 已加载 24 个MCP工具
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"86eddab5-43c0-4f27-9865-f6722852ea22","ts":1774185318102}}
+[GatewayClient] Using OpenClaw device signature auth, deviceId: 67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845
+[GatewayClient] Auth payload: v3|67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845|cli|cli|operator|operator.admin,...
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"h4510u8hlw7mn1s4ouv","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e7448
+[GatewayClient] Received: {"type":"res","id":"h4510u8hlw7mn1s4ouv","ok":false,"error":{"code":"INVALID_REQUEST","message":"device identity mismatch","details":{"code":"DEVICE_AUTH_DEVICE_ID_MISMATCH","reason":"device-id-mismat
+[GatewayClient] Authentication failed: device identity mismatch
+[GatewayClient] WebSocket closed: 1008 - device identity mismatch
+[Heartbeat] Stopped
+[2026-03-22T13:15:18.107Z] [WARN] Gateway 客户端 9555ES OpenClaw 断开连接 {"code":1008,"reason":{"type":"Buffer","data":[100,101,118,105,99,101,32,105,100,101,110,116,105,116,121,32,109,105,115,109,97,116,99,104]}}
+[GatewayClient] Scheduling reconnect in 4000ms
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"de2fd908-a915-4237-b04c-da6d869b7964","ts":1774185322113}}
+[GatewayClient] Using OpenClaw device signature auth, deviceId: 67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845
+[GatewayClient] Auth payload: v3|67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845|cli|cli|operator|operator.admin,...
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"6ldwntcfgedmn1s4rya","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e7448
+[GatewayClient] Received: {"type":"res","id":"6ldwntcfgedmn1s4rya","ok":false,"error":{"code":"INVALID_REQUEST","message":"device identity mismatch","details":{"code":"DEVICE_AUTH_DEVICE_ID_MISMATCH","reason":"device-id-mismat
+[GatewayClient] Authentication failed: device identity mismatch
+[GatewayClient] WebSocket closed: 1008 - device identity mismatch
+[Heartbeat] Stopped
+[2026-03-22T13:15:22.115Z] [WARN] Gateway 客户端 9555ES OpenClaw 断开连接 {"code":1008,"reason":{"type":"Buffer","data":[100,101,118,105,99,101,32,105,100,101,110,116,105,116,121,32,109,105,115,109,97,116,99,104]}}
+[GatewayClient] Scheduling reconnect in 8000ms
+[GatewayClient] WebSocket connected, waiting for challenge...
+[GatewayClient] Received: {"type":"event","event":"connect.challenge","payload":{"nonce":"b5c85389-ebc8-40c0-82a0-a8ec252ece08","ts":1774185330119}}
+[GatewayClient] Using OpenClaw device signature auth, deviceId: 67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845
+[GatewayClient] Auth payload: v3|67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e744845|cli|cli|operator|operator.admin,...
+[GatewayClient] Sending connect with scopes: [ 'operator.admin', 'operator.write' ]
+[GatewayClient] Sending: {"type":"req","id":"9f0vx2r65cmmn1s4y4o","method":"connect","params":{"minProtocol":3,"maxProtocol":3,"client":{"id":"cli","displayName":"67b94c11411efe6742d09dde24380fffe753d62c82d5084e18bb50992e7448
+[GatewayClient] Received: {"type":"res","id":"9f0vx2r65cmmn1s4y4o","ok":false,"error":{"code":"INVALID_REQUEST","message":"device identity mismatch","details":{"code":"DEVICE_AUTH_DEVICE_ID_MISMATCH","reason":"device-id-mismat
+[GatewayClient] Authentication failed: device identity mismatch
+[GatewayClient] WebSocket closed: 1008 - device identity mismatch
+[Heartbeat] Stopped
+[2026-03-22T13:15:30.121Z] [WARN] Gateway 客户端 9555ES OpenClaw 断开连接 {"code":1008,"reason":{"type":"Buffer","data":[100,101,118,105,99,101,32,105,100,101,110,116,105,116,121,32,109,105,115,109,97,116,99,104]}}
+[GatewayClient] Scheduling reconnect in 16000ms
+[2026-03-22T13:15:34.453Z] [INFO] [Shutdown] 收到 SIGINT 信号，开始优雅关闭...
+[Heartbeat] Stopped
+[2026-03-22T13:15:34.454Z] [INFO] [Shutdown] Gateway client apple-openclaw stopped
+[Heartbeat] Stopped
+[2026-03-22T13:15:34.454Z] [INFO] [Shutdown] Gateway client 9555es-openclaw stopped
+[2026-03-22T13:15:34.454Z] [[INFO] [MCPSERVICEMANAGER] 正在关闭所有MCP服务] [object Object]
+[2026-03-22T13:15:34.454Z] [[INFO] [MCP] SERVER SEARXNG STOPPED] [object Object]
+[2026-03-22T13:15:34.454Z] [[INFO] [MCP] SERVER LOCAL_PYTHON STOPPED] [object Object]
+[2026-03-22T13:15:34.454Z] [[INFO] [MCP] SERVER READING STOPPED] [object Object]
+[2026-03-22T13:15:34.454Z] [[INFO] [MCP] SERVER TRAE STOPPED] [object Object]
+[2026-03-22T13:15:34.454Z] [[INFO] [MCPSERVICEMANAGER] 所有MCP服务已关闭] [object Object]
+[2026-03-22T13:15:34.454Z] [INFO] [Shutdown] MCP服务已关闭
+[单例锁] PID 文件已清理
+[2026-03-22T13:15:34.454Z] [INFO] [Shutdown] 优雅关闭完成

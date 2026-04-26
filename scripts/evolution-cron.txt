@@ -1,0 +1,26 @@
+#!/bin/bash
+# Evolution System Cron Jobs
+# Install: crontab evolution-cron.txt
+# View: crontab -l
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Environment - Use GPU 1 (RTX 3090 Ti)
+CUDA_DEVICE_ORDER=PCI_BUS_ID
+CUDA_VISIBLE_DEVICES=1
+EVOLUTION_ENABLED=true
+DEVICE_BATCH_SIZE=32
+
+# Daily approval reminders at 07:00 and 18:00 (Asia/Shanghai)
+0 7 * * * cd /mnt/mep/mgchat/server-lite && source .env.evolution && node -e "require('./src/evolution').getScheduler()?._onApprovalTime()" 2>&1 | logger -t evolution
+0 18 * * * cd /mnt/mep/mgchat/server-lite && source .env.evolution && node -e "require('./src/evolution').getScheduler()?._onApprovalTime()" 2>&1 | logger -t evolution
+
+# Discovery scan every 6 hours
+0 */6 * * * cd /mnt/mep/mgchat/server-lite && source .env.evolution && node -e "require('./src/evolution').getScheduler()?._runDiscovery()" 2>&1 | logger -t evolution
+
+# GPU training experiment at 02:00
+0 2 * * * cd /mnt/mep/mgchat/server-lite/autoresearch && CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 TIME_BUDGET=300 DEVICE_BATCH_SIZE=32 .venv/bin/python train.py 2>&1 | logger -t evolution
+
+# Health check every hour
+0 * * * * curl -s http://127.0.0.1:8767/health > /dev/null || echo "ClawFeed down" | logger -t evolution-health

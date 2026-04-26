@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔧 MCP工具台</title>
+<style>
+:root {
+  --bg: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --bg-hover: #f0f0f0;
+  --text: #1d1d1f;
+  --muted: #86868b;
+  --border: #d2d2d7;
+  --accent: #007aff;
+  --accent-subtle: rgba(0, 122, 255, .12);
+  --ok: #34c759;
+  --danger: #ff3b30;
+  --warn: #ff9500;
+  --radius: 10px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.header h1 { font-size: 24px; font-weight: 600; }
+.refresh-btn { padding: 8px 16px; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.refresh-btn:hover { opacity: 0.9; }
+.section { background: var(--bg-elevated); border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 20px; }
+.section-header { padding: 16px; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.section-content { padding: 16px; }
+.server-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.server-card { padding: 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
+.server-card.running { border-color: var(--ok); background: rgba(52,199,89,0.05); }
+.server-card.stopped { border-color: var(--muted); }
+.server-card.error { border-color: var(--danger); background: rgba(255,59,48,0.05); }
+.server-name { font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.server-status { font-size: 12px; padding: 2px 8px; border-radius: 12px; }
+.server-status.running { background: rgba(52,199,89,0.2); color: var(--ok); }
+.server-status.stopped { background: var(--bg-hover); color: var(--muted); }
+.server-status.error { background: rgba(255,59,48,0.2); color: var(--danger); }
+.server-tools { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.server-actions { margin-top: 12px; display: flex; gap: 8px; }
+.server-actions button { padding: 6px 12px; font-size: 12px; border: 1px solid var(--border); background: var(--bg-elevated); border-radius: 6px; cursor: pointer; }
+.server-actions button:hover { background: var(--bg-hover); }
+.server-actions button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.tools-list { display: flex; flex-direction: column; gap: 8px; }
+.tool-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); }
+.tool-item:hover { background: var(--bg-hover); }
+.tool-icon { font-size: 20px; }
+.tool-info { flex: 1; }
+.tool-name { font-weight: 500; }
+.tool-desc { font-size: 12px; color: var(--muted); }
+.tool-server { font-size: 11px; padding: 2px 6px; background: var(--accent-subtle); border-radius: 4px; color: var(--accent); }
+.test-panel { background: var(--bg); border-radius: 8px; padding: 16px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px; color: var(--muted); }
+.form-group select, .form-group input, .form-group textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; }
+.form-group textarea { min-height: 100px; font-family: monospace; }
+.execute-btn { width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.execute-btn:hover { opacity: 0.9; }
+.execute-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.result-panel { margin-top: 16px; padding: 16px; background: var(--bg); border-radius: 8px; border: 1px solid var(--border); }
+.result-panel pre { white-space: pre-wrap; word-break: break-all; font-size: 12px; max-height: 300px; overflow-y: auto; }
+.loading { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.loading::after { content: ''; width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error-msg { color: var(--danger); padding: 12px; background: rgba(255,59,48,0.1); border-radius: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🔧 MCP工具台</h1>
+    <button class="refresh-btn" onclick="loadData()">刷新</button>
+  </div>
+  
+  <div class="section">
+    <div class="section-header">📦 MCP服务器</div>
+    <div class="section-content">
+      <div id="servers-container" class="server-grid">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="section-header">🛠️ 可用工具</div>
+    <div class="section-content">
+      <div id="tools-container" class="tools-list">
+        <div class="loading">加载中...</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="section-header">🧪 工具测试</div>
+    <div class="section-content">
+      <div class="test-panel">
+        <div class="form-group">
+          <label>服务器</label>
+          <select id="server-select"><option value="">选择服务器...</option></select>
+        </div>
+        <div class="form-group">
+          <label>工具</label>
+          <select id="tool-select"><option value="">选择工具...</option></select>
+        </div>
+        <div class="form-group">
+          <label>参数 (JSON)</label>
+          <textarea id="args-input" placeholder='{"query": "搜索内容"}'></textarea>
+        </div>
+        <button class="execute-btn" onclick="executeTool()" id="execute-btn">执行</button>
+      </div>
+      <div id="result-panel" class="result-panel" style="display:none;">
+        <strong>执行结果:</strong>
+        <pre id="result-content"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = window.location.origin + '/api/mcp';
+let servers = {};
+let tools = [];
+
+async function loadData() {
+  await Promise.all([loadServers(), loadTools()]);
+}
+
+async function loadServers() {
+  try {
+    const res = await fetch(`${API_BASE}/servers`);
+    const data = await res.json();
+    servers = data.servers || {};
+    renderServers();
+    updateServerSelect();
+  } catch (e) {
+    document.getElementById('servers-container').innerHTML = `<div class="error-msg">加载失败: ${e.message}</div>`;
+  }
+}
+
+async function loadTools() {
+  try {
+    const res = await fetch(`${API_BASE}/tools`);
+    const data = await res.json();
+    tools = data.tools || [];
+    renderTools();
+  } catch (e) {
+    document.getElementById('tools-container').innerHTML = `<div class="error-msg">加载失败: ${e.message}</div>`;
+  }
+}
+
+function renderServers() {
+  const container = document.getElementById('servers-container');
+  if (Object.keys(servers).length === 0) {
+    container.innerHTML = '<div style="color: var(--muted);">暂无服务器</div>';
+    return;
+  }
+  
+  container.innerHTML = Object.entries(servers).map(([name, info]) => {
+    const statusClass = info.status === 'running' ? 'running' : info.status === 'error' ? 'error' : 'stopped';
+    const statusText = info.status === 'running' ? '运行中' : info.status === 'error' ? '错误' : '已停止';
+    const toolCount = info.tools?.length || info.toolCount || 0;
+    
+    return `
+      <div class="server-card ${statusClass}">
+        <div class="server-name">
+          <span>${info.status === 'running' ? '🟢' : info.status === 'error' ? '🔴' : '⚪'}</span>
+          ${name}
+        </div>
+        <span class="server-status ${statusClass}">${statusText}</span>
+        <div class="server-tools">${toolCount} 个工具</div>
+        <div class="server-actions">
+          ${info.status === 'running' 
+            ? `<button onclick="stopServer('${name}')">停止</button>`
+            : `<button class="primary" onclick="startServer('${name}')">启动</button>`
+          }
+          <button onclick="restartServer('${name}')">重启</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTools() {
+  const container = document.getElementById('tools-container');
+  if (tools.length === 0) {
+    container.innerHTML = '<div style="color: var(--muted);">暂无工具</div>';
+    return;
+  }
+  
+  container.innerHTML = tools.map(tool => `
+    <div class="tool-item">
+      <span class="tool-icon">🔧</span>
+      <div class="tool-info">
+        <div class="tool-name">${tool.toolName}</div>
+        <div class="tool-desc">${tool.description || '无描述'}</div>
+      </div>
+      <span class="tool-server">${tool.serverName}</span>
+    </div>
+  `).join('');
+}
+
+function updateServerSelect() {
+  const select = document.getElementById('server-select');
+  select.innerHTML = '<option value="">选择服务器...</option>' + 
+    Object.entries(servers)
+      .filter(([_, info]) => info.status === 'running')
+      .map(([name, _]) => `<option value="${name}">${name}</option>`)
+      .join('');
+  
+  select.onchange = updateToolSelect;
+}
+
+function updateToolSelect() {
+  const serverName = document.getElementById('server-select').value;
+  const select = document.getElementById('tool-select');
+  
+  if (!serverName) {
+    select.innerHTML = '<option value="">选择工具...</option>';
+    return;
+  }
+  
+  const serverTools = tools.filter(t => t.serverName === serverName);
+  select.innerHTML = '<option value="">选择工具...</option>' +
+    serverTools.map(t => `<option value="${t.toolName}">${t.toolName}</option>`)
+      .join('');
+}
+
+async function startServer(name) {
+  try {
+    const res = await fetch(`${API_BASE}/servers/${name}/start`, { method: 'POST' });
+    const data = await res.json();
+    alert(`服务器 ${name} 启动: ${JSON.stringify(data)}`);
+    loadServers();
+  } catch (e) {
+    alert(`启动失败: ${e.message}`);
+  }
+}
+
+async function stopServer(name) {
+  try {
+    const res = await fetch(`${API_BASE}/servers/${name}/stop`, { method: 'POST' });
+    const data = await res.json();
+    alert(`服务器 ${name} 停止: ${JSON.stringify(data)}`);
+    loadServers();
+  } catch (e) {
+    alert(`停止失败: ${e.message}`);
+  }
+}
+
+async function restartServer(name) {
+  try {
+    const res = await fetch(`${API_BASE}/servers/${name}/restart`, { method: 'POST' });
+    const data = await res.json();
+    alert(`服务器 ${name} 重启: ${JSON.stringify(data)}`);
+    loadServers();
+  } catch (e) {
+    alert(`重启失败: ${e.message}`);
+  }
+}
+
+async function executeTool() {
+  const serverName = document.getElementById('server-select').value;
+  const toolName = document.getElementById('tool-select').value;
+  const argsStr = document.getElementById('args-input').value;
+  
+  if (!serverName || !toolName) {
+    alert('请选择服务器和工具');
+    return;
+  }
+  
+  let args = {};
+  if (argsStr.trim()) {
+    try {
+      args = JSON.parse(argsStr);
+    } catch (e) {
+      alert('参数JSON格式错误');
+      return;
+    }
+  }
+  
+  const btn = document.getElementById('execute-btn');
+  const resultPanel = document.getElementById('result-panel');
+  const resultContent = document.getElementById('result-content');
+  
+  btn.disabled = true;
+  btn.textContent = '执行中...';
+  resultPanel.style.display = 'block';
+  resultContent.textContent = '执行中...';
+  
+  try {
+    const res = await fetch(`${API_BASE}/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ serverName, toolName, args })
+    });
+    const data = await res.json();
+    resultContent.textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    resultContent.textContent = `错误: ${e.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '执行';
+  }
+}
+
+loadData();
+</script>
+</body>
+</html>

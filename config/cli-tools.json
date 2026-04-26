@@ -1,0 +1,298 @@
+{
+  "categories": {
+    "system": {
+      "name": "系统命令",
+      "icon": "💻",
+      "commands": [
+        {
+          "name": "ping",
+          "description": "测试网络连通性",
+          "example": "ping -c 4 google.com",
+          "args": "{ \"host\": \"google.com\", \"count\": 4 }"
+        },
+        {
+          "name": "curl",
+          "description": "发送HTTP请求",
+          "example": "curl -X GET https://api.example.com",
+          "args": "{ \"url\": \"https://api.example.com\", \"method\": \"GET\" }"
+        },
+        {
+          "name": "wget",
+          "description": "下载文件",
+          "example": "wget https://example.com/file.zip",
+          "args": "{ \"url\": \"https://example.com/file.zip\" }"
+        },
+        {
+          "name": "top",
+          "description": "查看系统进程",
+          "example": "top -n 1",
+          "args": "{ \"n\": 1 }"
+        },
+        {
+          "name": "ps",
+          "description": "查看进程列表",
+          "example": "ps aux | head -20",
+          "args": "{ \"args\": \"aux\" }"
+        },
+        {
+          "name": "df",
+          "description": "查看磁盘使用情况",
+          "example": "df -h",
+          "args": "{ \"h\": true }"
+        },
+        {
+          "name": "ls",
+          "description": "列出目录内容",
+          "example": "ls -lah /tmp",
+          "args": "{ \"path\": \"/tmp\", \"l\": true, \"a\": true, \"h\": true }"
+        },
+        {
+          "name": "uptime",
+          "description": "查看系统运行时间",
+          "example": "uptime",
+          "args": "{}"
+        },
+        {
+          "name": "free",
+          "description": "查看内存使用情况",
+          "example": "free -h",
+          "args": "{ \"h\": true }"
+        },
+        {
+          "name": "uname",
+          "description": "查看系统信息",
+          "example": "uname -a",
+          "args": "{ \"a\": true }"
+        }
+      ]
+    },
+    "git": {
+      "name": "Git命令",
+      "icon": "📂",
+      "commands": [
+        {
+          "name": "git status",
+          "description": "查看仓库状态",
+          "example": "git status",
+          "args": "{}"
+        },
+        {
+          "name": "git log",
+          "description": "查看提交历史",
+          "example": "git log --oneline -10",
+          "args": "{ \"oneline\": true, \"n\": 10 }"
+        },
+        {
+          "name": "git diff",
+          "description": "查看文件变更",
+          "example": "git diff",
+          "args": "{}"
+        },
+        {
+          "name": "git branch",
+          "description": "查看分支列表",
+          "example": "git branch -a",
+          "args": "{ \"a\": true }"
+        },
+        {
+          "name": "git pull",
+          "description": "拉取远程更新",
+          "example": "git pull origin main",
+          "args": "{ \"remote\": \"origin\", \"branch\": \"main\" }"
+        },
+        {
+          "name": "git push",
+          "description": "推送到远程",
+          "example": "git push origin main",
+          "args": "{ \"remote\": \"origin\", \"branch\": \"main\" }"
+        },
+        {
+          "name": "git stash",
+          "description": "暂存当前更改",
+          "example": "git stash",
+          "args": "{}"
+        },
+        {
+          "name": "git checkout",
+          "description": "切换分支",
+          "example": "git checkout main",
+          "args": "{ \"branch\": \"main\" }"
+        }
+      ]
+    },
+    "file": {
+      "name": "文件命令",
+      "icon": "📁",
+      "commands": [
+        {
+          "name": "ls",
+          "description": "列出目录内容",
+          "example": "ls -lah /path/to/dir",
+          "args": "{ \"path\": \".\" }"
+        },
+        {
+          "name": "cp",
+          "description": "复制文件或目录",
+          "example": "cp file.txt backup.txt",
+          "args": "{ \"source\": \"file.txt\", \"dest\": \"backup.txt\" }"
+        },
+        {
+          "name": "mv",
+          "description": "移动或重命名文件",
+          "example": "mv old.txt new.txt",
+          "args": "{ \"source\": \"old.txt\", \"dest\": \"new.txt\" }"
+        },
+        {
+          "name": "rm",
+          "description": "删除文件",
+          "example": "rm file.txt",
+          "args": "{ \"path\": \"file.txt\", \"r\": false }"
+        },
+        {
+          "name": "mkdir",
+          "description": "创建目录",
+          "example": "mkdir -p path/to/dir",
+          "args": "{ \"path\": \"path/to/dir\", \"p\": true }"
+        },
+        {
+          "name": "chmod",
+          "description": "修改文件权限",
+          "example": "chmod 755 script.sh",
+          "args": "{ \"path\": \"script.sh\", \"mode\": \"755\" }"
+        },
+        {
+          "name": "chown",
+          "description": "修改文件所有者",
+          "example": "chown user:group file.txt",
+          "args": "{ \"path\": \"file.txt\", \"owner\": \"user:group\" }"
+        },
+        {
+          "name": "find",
+          "description": "查找文件",
+          "example": "find . -name \"*.js\"",
+          "args": "{ \"path\": \".\", \"name\": \"*.js\" }"
+        }
+      ]
+    },
+    "network": {
+      "name": "网络命令",
+      "icon": "🌐",
+      "commands": [
+        {
+          "name": "netstat",
+          "description": "查看网络连接",
+          "example": "netstat -tuln | head -20",
+          "args": "{ \"t\": true, \"u\": true, \"l\": true, \"n\": true }"
+        },
+        {
+          "name": "ss",
+          "description": "查看套接字统计",
+          "example": "ss -tuln",
+          "args": "{ \"t\": true, \"u\": true, \"l\": true, \"n\": true }"
+        },
+        {
+          "name": "ip addr",
+          "description": "查看IP地址",
+          "example": "ip addr show",
+          "args": "{ \"show\": true }"
+        },
+        {
+          "name": "ping",
+          "description": "测试网络连通性",
+          "example": "ping -c 4 8.8.8.8",
+          "args": "{ \"host\": \"8.8.8.8\", \"count\": 4 }"
+        },
+        {
+          "name": "traceroute",
+          "description": "追踪路由",
+          "example": "traceroute google.com",
+          "args": "{ \"host\": \"google.com\" }"
+        },
+        {
+          "name": "nslookup",
+          "description": "DNS查询",
+          "example": "nslookup google.com",
+          "args": "{ \"domain\": \"google.com\" }"
+        },
+        {
+          "name": "curl",
+          "description": "HTTP请求",
+          "example": "curl -I https://example.com",
+          "args": "{ \"url\": \"https://example.com\", \"I\": true }"
+        },
+        {
+          "name": "wget",
+          "description": "下载文件",
+          "example": "wget -O output.html https://example.com",
+          "args": "{ \"url\": \"https://example.com\", \"O\": \"output.html\" }"
+        }
+      ]
+    },
+    "docker": {
+      "name": "容器命令",
+      "icon": "🐳",
+      "commands": [
+        {
+          "name": "docker ps",
+          "description": "查看运行中的容器",
+          "example": "docker ps",
+          "args": "{ \"a\": false }"
+        },
+        {
+          "name": "docker ps -a",
+          "description": "查看所有容器",
+          "example": "docker ps -a",
+          "args": "{ \"a\": true }"
+        },
+        {
+          "name": "docker images",
+          "description": "查看镜像列表",
+          "example": "docker images",
+          "args": "{}"
+        },
+        {
+          "name": "docker logs",
+          "description": "查看容器日志",
+          "example": "docker logs --tail 100 container_name",
+          "args": "{ \"container\": \"container_name\", \"tail\": 100 }"
+        },
+        {
+          "name": "docker exec",
+          "description": "在容器中执行命令",
+          "example": "docker exec -it container_name ls",
+          "args": "{ \"container\": \"container_name\", \"cmd\": \"ls\", \"i\": true, \"t\": true }"
+        },
+        {
+          "name": "docker stop",
+          "description": "停止容器",
+          "example": "docker stop container_name",
+          "args": "{ \"container\": \"container_name\" }"
+        },
+        {
+          "name": "docker start",
+          "description": "启动容器",
+          "example": "docker start container_name",
+          "args": "{ \"container\": \"container_name\" }"
+        },
+        {
+          "name": "docker restart",
+          "description": "重启容器",
+          "example": "docker restart container_name",
+          "args": "{ \"container\": \"container_name\" }"
+        },
+        {
+          "name": "docker-compose ps",
+          "description": "查看Compose服务状态",
+          "example": "docker-compose ps",
+          "args": "{}"
+        },
+        {
+          "name": "docker-compose logs",
+          "description": "查看Compose日志",
+          "example": "docker-compose logs --tail 100",
+          "args": "{ \"tail\": 100 }"
+        }
+      ]
+    }
+  }
+}
