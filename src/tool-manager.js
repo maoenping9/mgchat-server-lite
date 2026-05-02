@@ -1,4 +1,4 @@
-const { spawn } = require('child_process');
+const { SafeCommandExecutor } = require('./utils/safe-command-executor');
 const path = require('path');
 const fs = require('fs');
 const glob = require('glob');
@@ -14,6 +14,10 @@ class ToolManager {
     this.allowedPaths = options.allowedPaths || [this.sandboxRoot];
     this.forbiddenPaths = options.forbiddenPaths || ['/etc', '/root', '~/.ssh'];
     this.maxFileSize = options.maxFileSize || 10 * 1024 * 1024;
+    this.safeExecutor = new SafeCommandExecutor({
+      maxTimeout: 30000,
+      log: options.log || console.log
+    });
     this._registerDefaultTools();
   }
 
@@ -300,35 +304,21 @@ class ToolManager {
   }
 
   async executeCLI(command, params = {}) {
-    return new Promise((resolve, reject) => {
+    try {
       let cmd = command;
       for (const [key, value] of Object.entries(params)) {
-        cmd = cmd.replace(new RegExp('\\$' + key, 'g'), value);
+        const sanitizedValue = this.safeExecutor.sanitizeInput(String(value));
+        cmd = cmd.replace(new RegExp('\\$' + key, 'g'), sanitizedValue);
       }
 
-      const proc = spawn('bash', ['-c', cmd], {
-        cwd: params.cwd || process.cwd(),
-        timeout: 30000
+      const result = await this.safeExecutor.safeExec(cmd, {
+        cwd: params.cwd || process.cwd()
       });
 
-      let stdout = '';
-      let stderr = '';
-
-      proc.stdout.on('data', (data) => { stdout += data; });
-      proc.stderr.on('data', (data) => { stderr += data; });
-
-      proc.on('close', (code) => {
-        if (code === 0) {
-          resolve({ stdout: stdout.trim(), stderr: stderr.trim() });
-        } else {
-          reject(new Error('Command failed (exit ' + code + '): ' + stderr));
-        }
-      });
-
-      proc.on('error', (err) => {
-        reject(new Error('Failed to execute command: ' + err.message));
-      });
-    });
+      return result;
+    } catch (error) {
+      throw new Error(`CLI execution failed: ${error.message}`);
+    }
   }
 
   async executeSkill(skillId, params, context) {

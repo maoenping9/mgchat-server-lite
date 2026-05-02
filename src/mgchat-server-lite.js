@@ -13,6 +13,7 @@ const { PromptTemplateManager } = require('./prompt-template-manager-lite');
 const GatewayClient = require('./gateway-client');
 const SystemMonitor = require('./system-monitor-lite');
 const { OpenVikingClient } = require('./openviking-client');
+const { OpenChronicleClient } = require('./openchronicle-client');
 const VoiceMessageHandler = require('./voice-message-handler');
 const { ragClient } = require('./rag-client-lite');
 const { ToolManager } = require('./tool-manager');
@@ -841,8 +842,8 @@ const mcpServiceManager = new MCPServiceManager({
 });
 
 const hermesProxy = new HermesProxy({
-  url: process.env.HERMES_API_URL || 'http://localhost:8642/v1',
-  apiKey: process.env.HERMES_API_KEY || '',
+  url: process.env.HERMES_API_URL || 'http://localhost:27008/v1',
+  apiKey: process.env.HERMES_API_KEY || '521321',
   model: process.env.HERMES_MODEL || ''
 });
 
@@ -2206,14 +2207,34 @@ wss.on('close', () => {
   await skillsManager.init();
   await promptTemplateManager.init();
   
-  // 初始化 OpenViking Python API 客户端
-  const openViking = new OpenVikingClient(
-    process.env.OPENVIKING_API_URL || 'http://localhost:9622',
-    process.env.OPENVIKING_API_KEY
-  );
-  await openViking.init();
-  global.openViking = openViking;
-  console.log('[OpenVikingClient] Python API 客户端初始化完成');
+  // 初始化记忆客户端 (优先 OpenChronicle, 回退 OpenViking)
+  const useOC = process.env.USE_OPENCHRONICLE !== 'false';
+  let openViking = null;
+
+  if (useOC) {
+    try {
+      const ocClient = new OpenChronicleClient(
+        process.env.OPENCHRONICLE_API_URL || 'http://localhost:8000',
+        process.env.OPENCHRONICLE_API_KEY || ''
+      );
+      await ocClient.init();
+      openViking = ocClient;
+      global.openViking = ocClient;
+      console.log('[OpenChronicleClient] 初始化完成 -', ocClient.baseUrl);
+    } catch (ocErr) {
+      console.warn('[OpenChronicleClient] 初始化失败, 回退到 OpenViking:', ocErr.message);
+    }
+  }
+
+  if (!openViking) {
+    openViking = new OpenVikingClient(
+      process.env.OPENVIKING_API_URL || 'http://localhost:9622',
+      process.env.OPENVIKING_API_KEY
+    );
+    await openViking.init();
+    global.openViking = openViking;
+    console.log('[OpenVikingClient] Python API 客户端初始化完成');
+  }
   
   // 初始化语音处理器
   const voiceHandler = new VoiceMessageHandler(DATA_PATH);

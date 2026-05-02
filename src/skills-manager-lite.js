@@ -8,7 +8,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync, spawn } = require('child_process');
+const { SafeCommandExecutor } = require('./utils/safe-command-executor');
 
 const SKILLS_PATH = process.env.SKILLS_PATH || '/mnt/mep/mgchat/storage-lite/skills';
 const SKILLHUB_CLI = '/mnt/mep/mgchat/server-lite/skillhub/skillhub';
@@ -27,6 +27,12 @@ class SkillsManager {
     this.promptGuardEnabled = true;
     this.installedSkills = new Map();
     this._loadPromptGuard();
+    
+    this.safeExecutor = new SafeCommandExecutor({
+      maxTimeout: 60000,
+      log: console.log
+    });
+    this.safeExecutor.addAllowedCommand('skillhub', ['search', 'install', '--dir']);
     
     this.evolutionEngine = null;
     this.cloudClient = null;
@@ -700,9 +706,10 @@ class SkillsManager {
   async searchSkillhub(query) {
     return new Promise((resolve) => {
       try {
-        const result = execSync(
-          `${SKILLHUB_CLI} search "${query}"`,
-          { encoding: 'utf8', timeout: 30000, cwd: path.dirname(SKILLHUB_CLI) }
+        const sanitizedQuery = this.safeExecutor.sanitizeInput(query);
+        const result = this.safeExecutor.safeExecSync(
+          `${SKILLHUB_CLI} search "${sanitizedQuery}"`,
+          { timeout: 30000, cwd: path.dirname(SKILLHUB_CLI) }
         );
         
         const skills = this._parseSearchResult(result);
@@ -974,9 +981,10 @@ class SkillsManager {
   async installSkill(slug) {
     return new Promise((resolve) => {
       try {
-        execSync(
-          `${SKILLHUB_CLI} --dir ${this.installedPath} install ${slug}`,
-          { encoding: 'utf8', timeout: 60000, cwd: path.dirname(SKILLHUB_CLI) }
+        const sanitizedSlug = this.safeExecutor.sanitizeInput(slug);
+        this.safeExecutor.safeExecSync(
+          `${SKILLHUB_CLI} --dir ${this.installedPath} install ${sanitizedSlug}`,
+          { timeout: 60000, cwd: path.dirname(SKILLHUB_CLI) }
         );
         
         const skill = this._loadInstalledSkill(slug);

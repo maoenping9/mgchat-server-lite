@@ -10,14 +10,27 @@ class MemoryBridge {
   constructor(configPath = null) {
     this.config = new ConfigManager(configPath);
     this.config.load();
-    
+
     this.converter = new FormatConverter();
     this.aggregator = new ResultAggregator(this.config);
-    
+
+    const ovBaseUrl = this.config.get('backends.openchronicle.baseUrl') ||
+      this.config.get('backends.openviking.baseUrl', 'http://localhost:8000');
+
+    let ovClient;
+    if (typeof global.openViking !== 'undefined') {
+      ovClient = global.openViking;
+    } else {
+      try {
+        const { OpenChronicleClient } = require('./openchronicle-client');
+        ovClient = new OpenChronicleClient(ovBaseUrl);
+      } catch (e) {
+        ovClient = new OpenVikingClient(ovBaseUrl);
+      }
+    }
+
     this.backends = {
-      openviking: new OpenVikingClient(
-        this.config.get('backends.openviking.baseUrl', 'http://localhost:9622')
-      ),
+      openviking: ovClient,
       memoryLancedbPro: new MemoryProClient(this.config)
     };
     
@@ -107,11 +120,12 @@ class MemoryBridge {
 
   async searchOpenViking(query, options = {}) {
     try {
-      const results = await this.backends.openviking.find(query, {
+      const ov = typeof global.openViking !== 'undefined' ? global.openViking : this.backends.openviking;
+      const results = await ov.find(query, {
         targetUri: options.scope ? `viking://${options.scope}` : '',
         limit: options.limit || 10
       });
-      
+
       return (results || []).map(r => ({
         ...r,
         source: 'openviking',
