@@ -36,7 +36,8 @@ class MCPToolBridge extends EventEmitter {
 
     this.log('INFO', `[MCP] Starting server: ${serverName}`);
 
-    const proc = spawn('python3', args, {
+    const pythonPath = process.env.PYTHON_PATH || '/home/maoenping/.miniconda/envs/openwebui/bin/python3';
+    const proc = spawn(pythonPath, args, {
       cwd: serverConfig.cwd || `${miroflowPath}/libs/miroflow-tools`,
       env,
       stdio: ['pipe', 'pipe', 'pipe']

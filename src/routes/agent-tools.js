@@ -1,8 +1,12 @@
 const { WebSearchProvider } = require('../web-search-provider');
+const MiroThinkerSearchProvider = require('../mirothinker-search-provider');
+const QCCProvider = require('../qcc-provider');
 const { CapabilityRegistry } = require('../capability-registry');
 const { SubagentExecutor } = require('../subagent-executor');
 
 let webSearchProvider = null;
+let miroThinkerProvider = null;
+let qccProvider = null;
 let capabilityRegistry = null;
 let subagentExecutor = null;
 
@@ -11,6 +15,16 @@ function registerAgentToolsRoutes(options) {
   
   webSearchProvider = options.webSearchProvider || new WebSearchProvider({
     searxngUrl: process.env.SEARXNG_URL || 'http://localhost:8888'
+  });
+  
+  miroThinkerProvider = options.miroThinkerProvider || new MiroThinkerSearchProvider({
+    apiUrl: process.env.MIROTHINKER_API_URL || 'http://localhost:8017',
+    timeout: parseInt(process.env.MIROTHINKER_TIMEOUT) || 300000
+  });
+  
+  qccProvider = options.qccProvider || new QCCProvider({
+    apiUrl: process.env.QCC_API_URL || 'http://localhost:8020',
+    timeout: parseInt(process.env.QCC_TIMEOUT) || 120000
   });
   
   capabilityRegistry = options.capabilityRegistry || new CapabilityRegistry();
@@ -80,6 +94,136 @@ function registerAgentToolsRoutes(options) {
       const status = webSearchProvider.getStatus();
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(status));
+      return true;
+    }
+
+    console.log('[Agent-Tools] pathname:', pathname, 'method:', req.method);
+    
+    if (pathname === '/api/mirothinker/search' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+      }
+      
+      try {
+        if (!body || !body.trim()) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Request body is empty' }));
+          return true;
+        }
+        
+        const { query } = JSON.parse(body);
+        
+        if (!query) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Query is required' }));
+          return true;
+        }
+
+        console.log('[Agent-Tools] MiroThinker search for:', query);
+        const result = await miroThinkerProvider.search(query);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (e) {
+        console.error('[Agent-Tools] MiroThinker error:', e);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+      return true;
+    }
+
+    if (pathname === '/api/mirothinker/status' && req.method === 'GET') {
+      const status = await miroThinkerProvider.healthCheck();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ available: status }));
+      return true;
+    }
+
+    if (pathname === '/api/qcc/company/search' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+      }
+      
+      try {
+        if (!body || !body.trim()) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Request body is empty' }));
+          return true;
+        }
+        
+        const { name } = JSON.parse(body);
+        
+        if (!name) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Company name is required' }));
+          return true;
+        }
+
+        console.log('[Agent-Tools] QCC search for:', name);
+        const result = await qccProvider.searchCompany(name);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (e) {
+        console.error('[Agent-Tools] QCC error:', e);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+      return true;
+    }
+
+    if (pathname === '/api/qcc/company/shareholders' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+      }
+      
+      try {
+        const { name } = JSON.parse(body);
+        if (!name) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Company name is required' }));
+          return true;
+        }
+        const result = await qccProvider.getShareholders(name);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+      return true;
+    }
+
+    if (pathname === '/api/qcc/risk/judicial' && req.method === 'POST') {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+      }
+      
+      try {
+        const { name } = JSON.parse(body);
+        if (!name) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Company name is required' }));
+          return true;
+        }
+        const result = await qccProvider.getRiskInfo(name);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (e) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+      return true;
+    }
+
+    if (pathname === '/api/qcc/status' && req.method === 'GET') {
+      const status = await qccProvider.healthCheck();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ available: status }));
       return true;
     }
 

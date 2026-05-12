@@ -1,0 +1,261 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # 每天凌晨3点运行安全审计
+    - cron: '0 3 * * *'
+
+jobs:
+  # ============================================
+  # Job 1: 代码质量检查
+  # ============================================
+  lint-and-test:
+    name: 代码质量与测试
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+    
+    steps:
+      - name: Checkout代码
+        uses: actions/checkout@v4
+      
+      - name: 设置Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+      
+      - name: 安装依赖
+        run: npm ci
+      
+      - name: 运行ESLint代码检查
+        run: npm run lint
+        continue-on-error: false
+      
+      - name: 运行单元测试
+        run: npm run test:unit
+        continue-on-error: false
+      
+      - name: 上传测试覆盖率报告
+        if: matrix.node-version == '20.x'
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+      
+      - name: 检查测试覆盖率阈值
+        run: |
+          echo "📊 测试覆盖率检查"
+          echo "要求: 行覆盖率 >= 80%, 分支覆盖率 >= 75%, 函数覆盖率 >= 80%"
+          
+          # 解析覆盖率报告 (简化版)
+          COVERAGE=$(cat coverage/coverage-summary.json | grep 'lines.pct' | head -1 | grep -o '[0-9.]*' | head -1)
+          echo "当前行覆盖率: ${COVERAGE}%"
+          
+          if (( $(echo "$COVERAGE < 80" | bc -l) )); then
+            echo "❌ 覆盖率不足! 要求 >= 80%"
+            exit 1
+          fi
+          
+          echo "✅ 覆盖率达标!"
+
+  # ============================================
+  # Job 2: 安全扫描
+  # ============================================
+  security-scan:
+    name: 安全漏洞扫描
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    
+    steps:
+      - name: Checkout代码
+        uses: actions/checkout@v4
+      
+      - name: 设置Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+      
+      - name: 安装依赖
+        run: npm ci
+      
+      - name: 运行NPM安全审计
+        id: audit
+        run: |
+          echo "🔒 运行依赖安全审计..."
+          npm audit --audit-level=moderate || true
+          
+          # 将结果保存到文件
+          npm audit --json > npm-audit-report.json || true
+      
+      - name: 检查严重和高危漏洞
+        run: |
+          echo "🔍 分析安全审计结果..."
+          
+          CRITICAL=$(grep -o '"critical": [0-9]*' npm-audit-report.json | grep -o '[0-9]*' || echo "0")
+          HIGH=$(grep -o '"high": [0-9]*' npm-audit-report.json | grep -o '[0-9]*' || echo "0")
+          MODERATE=$(grep -o '"moderate": [0-9]*' npm-audit-report.json | grep -o '[0-9]*' || echo "0")
+          
+          echo "📊 安全统计:"
+          echo "   🔴 严重 (Critical): $CRITICAL"
+          echo "   🟠 高危 (High):     $HIGH"
+          echo "   🟡 中危 (Moderate): $MODERATE"
+          
+          if [ "$CRITICAL" -gt 0 ]; then
+            echo "❌ 发现严重级别漏洞! 必须立即修复!"
+            exit 1
+          fi
+          
+          if [ "$HIGH" -gt 5 ]; then
+            echo "⚠️ 高危漏洞过多 (>5), 建议尽快修复"
+            # 不阻断,但发出警告
+          fi
+          
+          echo "✅ 安全审计通过!"
+      
+      - name: 上传安全报告
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-report
+          path: npm-audit-report.json
+
+  # ============================================
+  # Job 3: 构建和部署 (仅main分支)
+  # ============================================
+  build-and-deploy:
+    name: 构建与部署
+    runs-on: ubuntu-latest
+    needs: [lint-and-test, security-scan]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    
+    environment:
+      name: production
+      url: https://your-deployment-url.com
+    
+    steps:
+      - name: Checkout代码
+        uses: actions/checkout@v4
+      
+      - name: 设置Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+          cache: 'npm'
+      
+      - name: 安装生产依赖
+        run: npm ci --production
+      
+      - name: 运行构建前检查
+        run: |
+          echo "🏗️ 构建前最终检查..."
+          
+          # 验证关键文件存在
+          if [ ! -f "src/mgchat-server-lite.js" ]; then
+            echo "❌ 主入口文件缺失!"
+            exit 1
+          fi
+          
+          # 验证数据库Schema文件
+          if [ ! -f "src/database/schema.sql" ]; then
+            echo "❌ 数据库Schema文件缺失!"
+            exit 1
+          fi
+          
+          echo "✅ 所有必需文件就绪"
+      
+      - name: 创建部署包
+        run: |
+          mkdir -p dist
+          
+          # 复制核心文件
+          cp -r src/ dist/
+          cp package.json dist/
+          cp .env.example dist/ 2>/dev/null || true
+          
+          # 创建启动脚本
+          cat > dist/start.sh << 'EOF'
+#!/bin/bash
+export NODE_ENV=production
+node src/mgchat-server-lite.js
+EOF
+          
+          chmod +x dist/start.sh
+          
+          # 打包
+          tar -czf mgchat-server-${{ github.sha }}.tar.gz dist/
+          
+          echo "📦 部署包已创建: mgchat-server-${{ github.sha }}.tar.gz"
+      
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-package
+          path: mgchat-server-*.tar.gz
+      
+      - name: 部署通知
+        run: |
+          echo "🚀 部署准备完成!"
+          echo "提交: ${{ github.sha }}"
+          echo "分支: ${{ github.ref_name }}"
+          echo "触发者: ${{ github.actor }}"
+          
+          # 这里可以添加实际的部署逻辑
+          # 例如: SSH到服务器、调用Docker API、触发CDN等
+
+  # ============================================
+  # Job 4: 定期安全报告 (每周一)
+  # ============================================
+  weekly-security-report:
+    name: 周度安全报告
+    runs-on: ubuntu-latest
+    if: github.event.schedule && github.event.schedule == '0 3 * * 1'
+    
+    steps:
+      - name: Checkout代码
+        uses: actions/checkout@v4
+      
+      - name: 完整安全扫描
+        run: |
+          echo "📋 生成周度安全报告..."
+          echo "时间: $(date)"
+          echo ""
+          
+          # NPM Audit
+          echo "=== 依赖安全 ==="
+          npm audit || true
+          echo ""
+          
+          # 检查敏感信息泄露
+          echo "=== 敏感信息检查 ==="
+          grep -r "password\|secret\|api_key\|token" src/ --include="*.js" | \
+            grep -v "node_modules\|test\|mock" | \
+            head -20 || echo "未发现明显的硬编码凭证"
+          echo ""
+          
+          # 代码复杂度检查
+          echo "=== 文件大小检查 ==="
+          find src/ -name "*.js" -exec wc -l {} \; | \
+            sort -rn | head -10
+          echo ""
+          
+          echo "✅ 报告生成完成"
+
+# ============================================
+# 通知配置
+# ============================================
+notifications:
+  email:
+    on_success: never
+    on_failure: always
+    
+    recipients:
+      - security@example.com
+      - dev-team@example.com

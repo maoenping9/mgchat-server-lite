@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 8016;
-const PROXY_ADDRESS = 'http://0.0.0.0:7897';
+const PROXY_ADDRESS = 'http://10.10.1.21:7897';
 
 let gitProxyEnabled = false;
 let systemProxyEnabled = false;

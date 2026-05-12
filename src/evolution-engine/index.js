@@ -32,7 +32,7 @@ const DEFAULT_CONFIG = {
   },
   llm: {
     provider: 'openai',
-    baseUrl: process.env.OPENAI_BASE_URL || 'http://localhost:36027/v1',
+    baseUrl: process.env.OPENAI_BASE_URL || 'http://localhost:36028/v1',
     apiKey: process.env.OPENAI_API_KEY || '521321',
     model: process.env.OPENAI_MODEL_NAME || 'qwen3.6-27b'
   }

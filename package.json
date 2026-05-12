@@ -10,7 +10,16 @@
     "stop": "./start.sh stop",
     "restart": "./start.sh restart",
     "status": "./start.sh status",
-    "dev": "NODE_ENV=development node src/mgchat-server-lite.js"
+    "dev": "NODE_ENV=development node src/mgchat-server-lite.js",
+    "test": "jest --coverage",
+    "test:unit": "jest tests/unit/",
+    "test:integration": "jest tests/integration/",
+    "test:security": "node tests/security/penetration-test.js",
+    "test:performance": "node tests/performance/load-test.js",
+    "lint": "eslint src/ tests/",
+    "lint:fix": "eslint src/ tests/ --fix",
+    "audit": "npm audit",
+    "audit:fix": "npm audit fix"
   },
   "keywords": [
     "mgchat",
@@ -22,16 +31,30 @@
   "license": "MIT",
   "dependencies": {
     "@larksuiteoapi/node-sdk": "^1.59.0",
-    "better-sqlite3": "^12.8.0",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.9.0",
     "cron": "^4.4.0",
     "cron-parser": "^5.5.0",
     "dotenv": "^17.3.1",
+    "express": "^5.2.1",
     "glob": "^13.0.6",
+    "jsonwebtoken": "^9.0.3",
+    "node-cron": "^4.2.1",
     "node-fetch": "^3.3.2",
-    "uuid": "^9.0.0",
+    "uuid": "^9.0.1",
     "ws": "^8.20.0"
   },
   "engines": {
     "node": ">=16.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "eslint": "^8.57.1",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^7.3.0",
+    "jest": "^30.3.0",
+    "supertest": "^7.2.2"
   }
 }

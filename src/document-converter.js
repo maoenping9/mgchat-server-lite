@@ -59,7 +59,7 @@ class DocumentConverter {
 
   async convertPDF(buffer) {
     return new Promise((resolve, reject) => {
-      const proc = spawn('python3', ['-c', `
+      const proc = spawn('/home/maoenping/.miniconda/envs/openwebui/bin/python3', ['-c', `
 import sys
 try:
     import fitz
@@ -99,10 +99,10 @@ except Exception as e:
 
   async convertDocx(buffer) {
     return new Promise((resolve, reject) => {
-      const proc = spawn('python3', ['-c', `
+      const proc = spawn('/home/maoenping/.miniconda/envs/openwebui/bin/python3', ['-c', `
 import sys
 try:
-    from docx import Document
+  from docx import Document
     import io
     doc = Document(io.BytesIO(sys.stdin.buffer.read()))
     text = '\\n'.join([p.text for p in doc.paragraphs])
@@ -132,7 +132,7 @@ except Exception as e:
 
   async convertXlsx(buffer) {
     return new Promise((resolve, reject) => {
-      const proc = spawn('python3', ['-c', `
+      const proc = spawn('/home/maoenping/.miniconda/envs/openwebui/bin/python3', ['-c', `
 import sys
 try:
     import openpyxl
@@ -169,10 +169,10 @@ except Exception as e:
 
   async convertPptx(buffer) {
     return new Promise((resolve, reject) => {
-      const proc = spawn('python3', ['-c', `
+      const proc = spawn('/home/maoenping/.miniconda/envs/openwebui/bin/python3', ['-c', `
 import sys
 try:
-    from pptx import Presentation
+  from pptx import Presentation
     import io
     prs = Presentation(io.BytesIO(sys.stdin.buffer.read()))
     text = ''
@@ -242,7 +242,7 @@ except Exception as e:
 
   async convertZip(buffer) {
     return new Promise((resolve, reject) => {
-      const proc = spawn('python3', ['-c', `
+      const proc = spawn('/home/maoenping/.miniconda/envs/openwebui/bin/python3', ['-c', `
 import sys
 import zipfile
 import io

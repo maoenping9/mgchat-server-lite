@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /mnt/mep/mgchat/server-lite
+cd /mnt/workdata/soft/mgchat-server-lite
 
 echo "=== Step 1: Stop old processes ===" > /tmp/restart.log
 pkill -9 -f "mgchat-server-lite" 2>> /tmp/restart.log

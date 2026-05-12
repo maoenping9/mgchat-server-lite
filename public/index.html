@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>🦞 龙虾 Lite</title>
 <style>
+html {
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
 :root {
   --bg: #f5f5f7;
   --bg-accent: #f5f5f5;
@@ -14,6 +18,7 @@
   --muted: #86868b;
   --border: #d2d2d7;
   --accent: #007aff;
+  --primary: #007aff;
   --accent-subtle: rgba(0, 122, 255, .12);
   --ok: #34c759;
   --danger: #ff3b30;
@@ -22,8 +27,8 @@
   --sidebar-width: 320px;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; }
-.app-container { display: flex; height: 100vh; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; min-width: 320px; }
+.app-container { display: flex; height: 100vh; min-width: 320px; }
 .sidebar { width: var(--sidebar-width); min-width: var(--sidebar-width); background: var(--bg-elevated); border-right: 1px solid var(--border); display: flex; flex-direction: column; transition: all 0.3s ease; }
 .sidebar.collapsed { width: 0; min-width: 0; border-right: none; overflow: hidden; }
 .sidebar-header { padding: 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
@@ -49,9 +54,9 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .status-dot.online { background: var(--ok); }
 .status-dot.offline { background: var(--danger); }
 .status-dot.warning { background: #f59e0b; }
-.vk-status-indicator { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px; background: var(--bg-elevated); cursor: pointer; font-size: 10px; margin-left: 8px; }
-.vk-status-indicator .status-dot { width: 6px; height: 6px; }
-.vk-status-indicator .status-text { color: var(--text); font-weight: 500; }
+.vk-status-indicator { display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px; background: var(--bg-elevated); cursor: pointer; font-size: 10px; margin-left: 8px; min-width: 0; overflow: hidden; flex-shrink: 1; }
+.vk-status-indicator .status-dot { width: 6px; height: 6px; flex-shrink: 0; }
+.vk-status-indicator .status-text { color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .list-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; }
 .list-item:hover { background: var(--bg-hover); }
 .list-item.active { background: var(--accent-subtle); border-left: 3px solid var(--accent); }
@@ -61,23 +66,23 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .item-name { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .item-preview { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .main-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); }
-.chat-header { background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-.chat-title { display: flex; align-items: center; gap: 10px; flex: 1; flex-wrap: wrap; }
-.chat-title-text { font-size: 16px; font-weight: 600; }
-.system-monitor-bar { display: flex; gap: 4px; font-size: 11px; margin-left: 8px; }
+.chat-header { background: var(--bg-elevated); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; overflow: hidden; min-width: 0; }
+.chat-title { display: flex; align-items: center; gap: 10px; flex: 1; flex-wrap: wrap; min-width: 0; overflow: hidden; }
+.chat-title-text { font-size: 16px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.system-monitor-bar { display: flex; gap: 4px; font-size: 11px; margin-left: 8px; min-width: 0; overflow: hidden; flex-shrink: 1; }
 .system-monitor-bar .monitor-item { display: flex; align-items: center; gap: 2px; padding: 2px 6px; background: var(--bg); border-radius: 4px; white-space: nowrap; }
 .system-monitor-bar .monitor-item.ok { color: var(--ok); }
 .system-monitor-bar .monitor-item.warning { color: var(--warn); }
 .system-monitor-bar .monitor-item.danger { color: var(--danger); }
 .system-monitor-bar .monitor-icon { font-size: 10px; }
 .system-monitor-bar .monitor-value { font-weight: 500; }
-.agent-status-bar { display: flex; gap: 4px; font-size: 11px; margin-left: 8px; }
+.agent-status-bar { display: flex; gap: 4px; font-size: 11px; margin-left: 8px; min-width: 0; overflow: hidden; flex-shrink: 1; }
 .agent-status-bar .agent-item { display: flex; align-items: center; gap: 3px; padding: 2px 6px; background: var(--bg); border-radius: 4px; white-space: nowrap; }
 .agent-status-bar .agent-item.working { background: rgba(255,149,0,0.1); }
 .agent-status-bar .agent-item.idle { background: var(--bg); }
 .agent-status-bar .agent-item.completed { background: rgba(52,199,89,0.1); }
 .agent-status-bar .agent-name { font-weight: 500; max-width: 80px; overflow: hidden; text-overflow: ellipsis; font-size: 11px; }
-.skill-status-bar { display: flex; gap: 6px; font-size: 11px; margin-left: 8px; align-items: center; }
+.skill-status-bar { display: flex; gap: 6px; font-size: 11px; margin-left: 8px; align-items: center; min-width: 0; overflow: hidden; flex-shrink: 1; }
 .skill-status-bar .skill-indicator { display: flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 500; cursor: pointer; transition: all 0.2s ease; }
 .skill-status-bar .skill-indicator:hover { transform: scale(1.05); }
 .skill-status-bar .skill-indicator.installing { background: linear-gradient(135deg, rgba(255,149,0,0.2), rgba(255,149,0,0.1)); border: 1px solid rgba(255,149,0,0.3); color: #ff9500; }
@@ -485,27 +490,362 @@ input, textarea, button, select {
   }
 }
 
-/* 平板设备 (768px - 1024px) */
+/* 平板设备 (768px - 1024px) - 包含横屏和竖屏 */
 @media screen and (min-width: 768px) and (max-width: 1024px) {
+  :root {
+    --sidebar-width: 260px;
+    --radius: 8px;
+  }
+  
+  html, body {
+    min-width: 100vw;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  
+  .app-container {
+    min-width: 100%;
+    width: 100%;
+  }
+  
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+  }
+  
+  .main-area {
+    flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  
+  .chat-header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .chat-title-text {
+    font-size: 15px;
+  }
+  
+  .system-monitor-bar {
+    font-size: 10px;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .system-monitor-bar .monitor-item {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+  
+  .agent-status-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .agent-status-bar .agent-item {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+  
+  .skill-status-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .messages-container {
+    padding: 10px;
+    gap: 12px;
+  }
+  
+  .message {
+    max-width: 100%;
+  }
+  
+  .message-content {
+    padding: 8px 12px;
+  }
+  
+  .message-body {
+    font-size: 13px;
+  }
+  
+  .message-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+  
+  .input-area {
+    padding: 10px 14px;
+  }
+  
+  .message-input {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  
+  .send-btn, .voice-btn {
+    width: 42px;
+    height: 42px;
+  }
+  
+  .agent-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+  }
+  
+  .agent-card {
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+  
+  .agent-card-avatar {
+    font-size: 16px;
+  }
+  
+  .agent-card-name {
+    font-size: 9px;
+  }
+  
+  .list-item {
+    padding: 10px 14px;
+  }
+  
+  .item-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  .item-name {
+    font-size: 13px;
+  }
+  
+  .item-preview {
+    font-size: 11px;
+  }
+  
+  .tab-btn {
+    font-size: 11px;
+    padding: 10px 6px;
+  }
+  
+  .tab-nav {
+    overflow-x: auto;
+  }
+  
+  .members-bar {
+    padding: 6px 14px;
+    overflow-x: auto;
+  }
+  
+  .modal {
+    max-width: 90%;
+    margin: 10px auto;
+  }
+  
+  .modal-body {
+    padding: 14px;
+  }
+  
+  .empty-state {
+    padding: 30px 20px;
+  }
+  
+  .empty-icon {
+    font-size: 56px;
+  }
+  
+  .sidebar-header {
+    padding: 14px;
+  }
+  
+  .sidebar-title {
+    font-size: 17px;
+  }
+  
+  .menu-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
+
+/* 大屏平板 (1024px - 1366px) */
+@media screen and (min-width: 1025px) and (max-width: 1366px) {
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .main-area {
+    padding-bottom: 0 !important;
+  }
+
   :root {
     --sidebar-width: 280px;
   }
+
+  html, body {
+    min-width: 100vw;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-container {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  .chat-header {
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chat-title-text {
+    font-size: 15px;
+  }
+
+  .system-monitor-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .system-monitor-bar .monitor-item {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+
+  .agent-status-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .skill-status-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .messages-container {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+
+  .message-content {
+    padding: 8px 12px;
+  }
+
+  .message-body {
+    font-size: 13px;
+  }
+
+  .message-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .input-area {
+    padding: 10px 14px;
+  }
+
+  .message-input {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .send-btn, .voice-btn {
+    width: 42px;
+    height: 42px;
+  }
+
   .agent-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
   }
-  /* 平板消息保持合理宽度 */
-  .messages-row.ai {
-    grid-template-columns: repeat(2, 1fr);
+
+  .agent-card {
+    min-height: 44px;
+    padding: 6px 2px;
   }
-  .messages-row.ai.count-1 { grid-template-columns: 1fr; max-width: 80%; margin: 0 auto; }
-  .messages-row.ai.count-2 { grid-template-columns: repeat(2, 1fr); }
-  .messages-row.user .message { max-width: 80%; }
+
+  .agent-card-avatar {
+    font-size: 16px;
+  }
+
+  .agent-card-name {
+    font-size: 9px;
+  }
+
+  .sidebar-header {
+    padding: 14px;
+  }
+
+  .sidebar-title {
+    font-size: 17px;
+  }
 }
 
 /* 大屏手机 (414px - 767px) */
 @media screen and (min-width: 414px) and (max-width: 767px) {
   :root {
     --sidebar-width: 260px;
+  }
+  
+  /* 移动端底部导航栏 */
+  .mobile-bottom-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  .mobile-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 8px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  
+  .mobile-nav-item.active {
+    color: var(--primary);
+  }
+  
+  .mobile-nav-item .nav-icon {
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  
+  .mobile-nav-item .nav-label {
+    font-size: 11px;
+  }
+  
+  .main-area {
+    padding-bottom: 65px !important;
   }
   
   .app-container {
@@ -570,6 +910,55 @@ input, textarea, button, select {
 
 /* 小屏手机 (< 414px) */
 @media screen and (max-width: 413px) {
+  
+  /* 移动端底部导航栏 */
+  .mobile-bottom-nav {
+    display: flex !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  
+  .mobile-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 8px 4px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  
+  .mobile-nav-item.active {
+    color: var(--primary);
+  }
+  
+  .mobile-nav-item .nav-icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+  }
+  
+  .mobile-nav-item .nav-label {
+    font-size: 10px;
+  }
+  
+  /* 为底部导航栏留出空间 */
+  .main-area {
+    padding-bottom: 60px !important;
+  }
+  
   html, body {
     overflow-x: hidden;
     width: 100%;
@@ -908,6 +1297,164 @@ input, textarea, button, select {
   .empty-icon {
     font-size: 36px;
     margin-bottom: 8px;
+  }
+}
+
+/* PAD 横屏模式 (宽度 > 768px，高度 < 900px) */
+@media screen and (min-width: 768px) and (max-height: 900px) and (orientation: landscape) {
+  :root {
+    --sidebar-width: 260px;
+  }
+
+  html, body {
+    min-width: 100vw;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-container {
+    min-width: 100%;
+    width: 100%;
+  }
+
+  .sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+  }
+
+  .sidebar-header {
+    padding: 10px 12px;
+  }
+
+  .sidebar-title {
+    font-size: 16px;
+  }
+
+  .chat-header {
+    padding: 8px 12px;
+  }
+
+  .chat-title-text {
+    font-size: 14px;
+  }
+
+  .system-monitor-bar {
+    font-size: 10px;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .system-monitor-bar .monitor-item {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+
+  .agent-status-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .agent-status-bar .agent-item {
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+
+  .skill-status-bar {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .messages-container {
+    padding: 8px;
+    gap: 10px;
+  }
+
+  .messages-row.ai {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .messages-row.ai.count-1 {
+    grid-template-columns: 1fr;
+    max-width: 70%;
+    margin: 0 auto;
+  }
+
+  .messages-row.ai.count-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .messages-row.user .message {
+    max-width: 70%;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+
+  .message-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .message-content {
+    padding: 8px 12px;
+  }
+
+  .message-body {
+    font-size: 13px;
+  }
+
+  .input-area {
+    padding: 8px 12px;
+  }
+
+  .message-input {
+    min-height: 40px;
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .send-btn, .voice-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .agent-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .agent-card {
+    min-height: 44px;
+    padding: 6px 2px;
+  }
+
+  .agent-card-avatar {
+    font-size: 16px;
+  }
+
+  .agent-card-name {
+    font-size: 9px;
+  }
+
+  .members-bar {
+    padding: 4px 12px;
+  }
+
+  .tab-btn {
+    font-size: 11px;
+    padding: 8px 6px;
+  }
+
+  .empty-state {
+    padding: 20px;
+  }
+
+  .empty-icon {
+    font-size: 48px;
   }
 }
 
@@ -1441,6 +1988,26 @@ input, textarea, button, select {
       </div>
     </div>
   </main>
+  
+  <!-- 移动端底部导航栏 -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <button class="mobile-nav-item active" onclick="switchMobileTab('chat')" data-tab="chat">
+      <span class="nav-icon">💬</span>
+      <span class="nav-label">对话</span>
+    </button>
+    <button class="mobile-nav-item" onclick="switchMobileTab('agents')" data-tab="agents">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-label">智能体</span>
+    </button>
+    <button class="mobile-nav-item" onclick="switchMobileTab('tools')" data-tab="tools">
+      <span class="nav-icon">🔧</span>
+      <span class="nav-label">工具</span>
+    </button>
+    <button class="mobile-nav-item" onclick="switchMobileTab('profile')" data-tab="profile">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label">我的</span>
+    </button>
+  </nav>
 </div>
 
 <div class="modal-overlay" id="modal-create-group">
@@ -2002,9 +2569,10 @@ function renderClawEndpoints() {
 }
 
 function openEmbeddedConsole(url, title) {
-  // 关闭 RAG 控制台 - 强制隐藏
   const ragPanel = document.getElementById('rag-console-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
   if (ragPanel) ragPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
   
   const container = document.getElementById('console-frames-container');
   const chatHeader = document.getElementById('chat-header');
@@ -2135,16 +2703,27 @@ let ragDocuments = [];
 let ragStatus = { status: 'unknown' };
 
 async function openRagConsole() {
-  // 强制隐藏其他面板
   const consoleContainer = document.getElementById('console-frames-container');
   const skillhubPanel = document.getElementById('skillhub-console-panel');
   const agencyPanel = document.getElementById('agency-console-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
+  const cliCenterPanel = document.getElementById('cli-center-panel');
+  const searchCenterPanel = document.getElementById('search-center-panel');
+  const logsCenterPanel = document.getElementById('logs-center-panel');
+  const cronPanel = document.getElementById('cron-console-panel');
+  const providerPanel = document.getElementById('provider-console-panel');
   if (consoleContainer) {
     hideAllConsoleFrames();
     consoleContainer.style.display = 'none';
   }
   if (skillhubPanel) skillhubPanel.style.display = 'none';
   if (agencyPanel) agencyPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
+  if (cliCenterPanel) cliCenterPanel.style.display = 'none';
+  if (searchCenterPanel) searchCenterPanel.style.display = 'none';
+  if (logsCenterPanel) logsCenterPanel.style.display = 'none';
+  if (cronPanel) cronPanel.style.display = 'none';
+  if (providerPanel) providerPanel.style.display = 'none';
   
   const container = document.getElementById('rag-console-panel');
   const chatHeader = document.getElementById('chat-header');
@@ -2205,7 +2784,12 @@ async function openProviderConsole() {
   const ragPanel = document.getElementById('rag-console-panel');
   const skillhubPanel = document.getElementById('skillhub-console-panel');
   const agencyPanel = document.getElementById('agency-console-panel');
-  
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
+  const cliCenterPanel = document.getElementById('cli-center-panel');
+  const searchCenterPanel = document.getElementById('search-center-panel');
+  const logsCenterPanel = document.getElementById('logs-center-panel');
+  const cronPanel = document.getElementById('cron-console-panel');
+
   if (consoleContainer) {
     hideAllConsoleFrames();
     consoleContainer.style.display = 'none';
@@ -2213,6 +2797,11 @@ async function openProviderConsole() {
   if (ragPanel) ragPanel.style.display = 'none';
   if (skillhubPanel) skillhubPanel.style.display = 'none';
   if (agencyPanel) agencyPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
+  if (cliCenterPanel) cliCenterPanel.style.display = 'none';
+  if (searchCenterPanel) searchCenterPanel.style.display = 'none';
+  if (logsCenterPanel) logsCenterPanel.style.display = 'none';
+  if (cronPanel) cronPanel.style.display = 'none';
   
   const container = document.getElementById('provider-console-panel');
   const chatHeader = document.getElementById('chat-header');
@@ -2274,7 +2863,11 @@ async function openCronConsole() {
   const skillhubPanel = document.getElementById('skillhub-console-panel');
   const agencyPanel = document.getElementById('agency-console-panel');
   const providerPanel = document.getElementById('provider-console-panel');
-  
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
+  const cliCenterPanel = document.getElementById('cli-center-panel');
+  const searchCenterPanel = document.getElementById('search-center-panel');
+  const logsCenterPanel = document.getElementById('logs-center-panel');
+
   if (consoleContainer) {
     hideAllConsoleFrames();
     consoleContainer.style.display = 'none';
@@ -2283,6 +2876,10 @@ async function openCronConsole() {
   if (skillhubPanel) skillhubPanel.style.display = 'none';
   if (agencyPanel) agencyPanel.style.display = 'none';
   if (providerPanel) providerPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
+  if (cliCenterPanel) cliCenterPanel.style.display = 'none';
+  if (searchCenterPanel) searchCenterPanel.style.display = 'none';
+  if (logsCenterPanel) logsCenterPanel.style.display = 'none';
   
   const container = document.getElementById('cron-console-panel');
   const chatHeader = document.getElementById('chat-header');
@@ -2340,6 +2937,29 @@ let cliToolsCache = { categories: [] };
 
 function openMCPCenter() {
   const container = document.getElementById('mcp-center-panel');
+  const consoleContainer = document.getElementById('console-frames-container');
+  const ragPanel = document.getElementById('rag-console-panel');
+  const skillhubPanel = document.getElementById('skillhub-console-panel');
+  const agencyPanel = document.getElementById('agency-console-panel');
+  const providerPanel = document.getElementById('provider-console-panel');
+  const cronPanel = document.getElementById('cron-console-panel');
+  const cliCenterPanel = document.getElementById('cli-center-panel');
+  const searchCenterPanel = document.getElementById('search-center-panel');
+  const logsCenterPanel = document.getElementById('logs-center-panel');
+
+  if (consoleContainer) {
+    hideAllConsoleFrames();
+    consoleContainer.style.display = 'none';
+  }
+  if (ragPanel) ragPanel.style.display = 'none';
+  if (skillhubPanel) skillhubPanel.style.display = 'none';
+  if (agencyPanel) agencyPanel.style.display = 'none';
+  if (providerPanel) providerPanel.style.display = 'none';
+  if (cronPanel) cronPanel.style.display = 'none';
+  if (cliCenterPanel) cliCenterPanel.style.display = 'none';
+  if (searchCenterPanel) searchCenterPanel.style.display = 'none';
+  if (logsCenterPanel) logsCenterPanel.style.display = 'none';
+
   if (container) {
     container.style.display = 'flex';
     loadMCPCenterData();
@@ -2489,6 +3109,29 @@ async function executeMCPTool() {
 // ========== CLI中心 ==========
 function openCLICenter() {
   const container = document.getElementById('cli-center-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
+  const consoleContainer = document.getElementById('console-frames-container');
+  const ragPanel = document.getElementById('rag-console-panel');
+  const skillhubPanel = document.getElementById('skillhub-console-panel');
+  const agencyPanel = document.getElementById('agency-console-panel');
+  const providerPanel = document.getElementById('provider-console-panel');
+  const cronPanel = document.getElementById('cron-console-panel');
+  const searchCenterPanel = document.getElementById('search-center-panel');
+  const logsCenterPanel = document.getElementById('logs-center-panel');
+
+  if (consoleContainer) {
+    hideAllConsoleFrames();
+    consoleContainer.style.display = 'none';
+  }
+  if (ragPanel) ragPanel.style.display = 'none';
+  if (skillhubPanel) skillhubPanel.style.display = 'none';
+  if (agencyPanel) agencyPanel.style.display = 'none';
+  if (providerPanel) providerPanel.style.display = 'none';
+  if (cronPanel) cronPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
+  if (searchCenterPanel) searchCenterPanel.style.display = 'none';
+  if (logsCenterPanel) logsCenterPanel.style.display = 'none';
+
   if (container) {
     container.style.display = 'flex';
     loadCLICenterData();
@@ -2592,6 +3235,23 @@ async function executeCLICommand() {
 // ========== 搜索中心 ==========
 function openSearchCenter() {
   const container = document.getElementById('search-center-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
+  const consoleContainer = document.getElementById('console-frames-container');
+  const ragPanel = document.getElementById('rag-console-panel');
+  const skillhubPanel = document.getElementById('skillhub-console-panel');
+  const agencyPanel = document.getElementById('agency-console-panel');
+  const providerPanel = document.getElementById('provider-console-panel');
+
+  if (consoleContainer) {
+    hideAllConsoleFrames();
+    consoleContainer.style.display = 'none';
+  }
+  if (ragPanel) ragPanel.style.display = 'none';
+  if (skillhubPanel) skillhubPanel.style.display = 'none';
+  if (agencyPanel) agencyPanel.style.display = 'none';
+  if (providerPanel) providerPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
+
   if (container) {
     container.style.display = 'flex';
     checkSearchStatus();
@@ -2659,6 +3319,23 @@ function updateSearchHistory() {
 // ========== 日志中心 ==========
 function openLogsCenter() {
   const container = document.getElementById('logs-center-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
+  const consoleContainer = document.getElementById('console-frames-container');
+  const ragPanel = document.getElementById('rag-console-panel');
+  const skillhubPanel = document.getElementById('skillhub-console-panel');
+  const agencyPanel = document.getElementById('agency-console-panel');
+  const providerPanel = document.getElementById('provider-console-panel');
+
+  if (consoleContainer) {
+    hideAllConsoleFrames();
+    consoleContainer.style.display = 'none';
+  }
+  if (ragPanel) ragPanel.style.display = 'none';
+  if (skillhubPanel) skillhubPanel.style.display = 'none';
+  if (agencyPanel) agencyPanel.style.display = 'none';
+  if (providerPanel) providerPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
+
   if (container) { container.style.display = 'flex'; renderToolLogs(); }
 }
 
@@ -3251,16 +3928,17 @@ let skillhubBindings = {};
 let installedSkills = [];
 
 async function openSkillhubConsole() {
-  // 强制隐藏其他面板
   const consoleContainer = document.getElementById('console-frames-container');
   const ragPanel = document.getElementById('rag-console-panel');
   const agencyPanel = document.getElementById('agency-console-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
   if (consoleContainer) {
     hideAllConsoleFrames();
     consoleContainer.style.display = 'none';
   }
   if (ragPanel) ragPanel.style.display = 'none';
   if (agencyPanel) agencyPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
   
   const container = document.getElementById('skillhub-console-panel');
   const chatHeader = document.getElementById('chat-header');
@@ -3326,12 +4004,14 @@ async function openAgencyConsole() {
   const consoleContainer = document.getElementById('console-frames-container');
   const ragPanel = document.getElementById('rag-console-panel');
   const skillhubPanel = document.getElementById('skillhub-console-panel');
+  const mcpCenterPanel = document.getElementById('mcp-center-panel');
   if (consoleContainer) {
     hideAllConsoleFrames();
     consoleContainer.style.display = 'none';
   }
   if (ragPanel) ragPanel.style.display = 'none';
   if (skillhubPanel) skillhubPanel.style.display = 'none';
+  if (mcpCenterPanel) mcpCenterPanel.style.display = 'none';
   
   const container = document.getElementById('agency-console-panel');
   const chatHeader = document.getElementById('chat-header');
@@ -6687,6 +7367,65 @@ function closeSidebarMobile() {
   }
 }
 
+// 移动端底部导航切换
+function switchMobileTab(tab) {
+  const navItems = document.querySelectorAll('.mobile-nav-item');
+  navItems.forEach(item => item.classList.remove('active'));
+  
+  const activeItem = document.querySelector(`.mobile-nav-item[data-tab="${tab}"]`);
+  if (activeItem) activeItem.classList.add('active');
+  
+  // 根据 tab 切换对应内容
+  if (tab === 'chat') {
+    // 切换到聊天界面
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('main-area').style.display = 'block';
+  } else if (tab === 'agents') {
+    // 切换到智能体选择界面
+    document.getElementById('sidebar').classList.add('open');
+    switchTab('private');
+    document.getElementById('sidebar-overlay').classList.add('active');
+  } else if (tab === 'tools') {
+    // 切换到工具台
+    document.getElementById('sidebar').classList.add('open');
+    switchTab('tools');
+    document.getElementById('sidebar-overlay').classList.add('active');
+  } else if (tab === 'profile') {
+    // 显示设置界面
+    showSettings();
+  }
+  
+  // 关闭侧边栏
+  closeSidebarMobile();
+}
+
+// 检测是否为移动端或小平板
+function isMobile() {
+  return window.innerWidth <= 1024;
+}
+
+// 检测是否为手机（不包括平板）
+function isPhone() {
+  return window.innerWidth <= 767;
+}
+
+// 移动端隐藏/显示底部导航
+function updateMobileNavVisibility() {
+  const mobileNav = document.getElementById('mobile-bottom-nav');
+  if (!mobileNav) return;
+  
+  // 1024px 以下显示底部导航
+  if (window.innerWidth <= 1024) {
+    mobileNav.style.display = 'flex';
+  } else {
+    mobileNav.style.display = 'none';
+  }
+}
+
+// 初始化移动端导航
+window.addEventListener('load', updateMobileNavVisibility);
+window.addEventListener('resize', updateMobileNavVisibility);
+
 // 窗口大小变化时重置状态
 window.addEventListener('resize', () => {
   const sidebar = document.getElementById('sidebar');
@@ -6704,23 +7443,26 @@ let systemMonitorInterval = null;
 let agentStatusInterval = null;
 let systemMonitorConfig = { items: ['cpu_temp', 'memory', 'gpu_temp', 'gpu_usage', 'disk'] };
 
-async function initSystemMonitor() {
+async function updateSystemMonitor() {
   try {
     const configResponse = await fetch(window.location.origin + '/api/system/config');
     const configData = await configResponse.json();
     if (configData.success && configData.config && configData.config.items) {
       systemMonitorConfig = configData.config;
     }
-    
+
     const response = await fetch(window.location.origin + '/api/system/metrics');
     const data = await response.json();
     if (data.success) {
       renderSystemMonitor(data);
     }
-  } catch (e) { console.error('系统监控初始化失败:', e); }
-  
+  } catch (e) { console.error('系统监控更新失败:', e); }
+}
+
+function initSystemMonitor() {
+  updateSystemMonitor();
   if (!systemMonitorInterval) {
-    systemMonitorInterval = setInterval(initSystemMonitor, systemMonitorConfig.refreshInterval || 3000);
+    systemMonitorInterval = setInterval(updateSystemMonitor, systemMonitorConfig.refreshInterval || 3000);
   }
 }
 

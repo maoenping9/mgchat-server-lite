@@ -35,13 +35,21 @@ class OpenVikingClient {
   // ============ 初始化 ============
 
   async init() {
-    const available = await this.healthCheck();
-    if (!available) {
-      throw new Error('OpenViking Python API not available at ' + this.baseUrl);
+    try {
+      const available = await this.healthCheck();
+      if (!available) {
+        console.warn('[OpenVikingClient] Service not available, operating in offline mode:', this.baseUrl);
+        this._initialized = false;
+        return this;
+      }
+      this._initialized = true;
+      console.log('[OpenVikingClient] Connected to Python API:', this.baseUrl);
+      return this;
+    } catch (error) {
+      console.warn('[OpenVikingClient] Init failed, operating in offline mode:', error.message);
+      this._initialized = false;
+      return this;
     }
-    this._initialized = true;
-    console.log('[OpenVikingClient] Connected to Python API:', this.baseUrl);
-    return this;
   }
 
   // ============ 会话管理 ============

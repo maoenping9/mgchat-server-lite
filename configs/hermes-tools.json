@@ -1,0 +1,89 @@
+{
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "web_search",
+        "description": "使用 SearXNG 进行网络搜索，返回搜索结果列表",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "搜索关键词"
+            }
+          },
+          "required": ["query"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "mirothinker_search",
+        "description": "使用 MiroThinker 进行深度网络研究和智能搜索，会访问多个网页并整合信息",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "type": "string",
+              "description": "研究问题或查询"
+            }
+          },
+          "required": ["question"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "qcc_company_search",
+        "description": "查询企业工商登记信息，包括统一社会信用代码、法定代表人、注册资本、成立日期等",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "企业名称"
+            }
+          },
+          "required": ["name"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "qcc_company_shareholders",
+        "description": "查询企业股东信息",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "企业名称"
+            }
+          },
+          "required": ["name"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "qcc_risk_judicial",
+        "description": "查询企业司法风险信息，如裁判文书等",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "企业名称"
+            }
+          },
+          "required": ["name"]
+        }
+      }
+    }
+  ]
+}

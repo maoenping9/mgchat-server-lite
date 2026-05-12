@@ -43,6 +43,8 @@ const { TodoWriteManager, STATUS: TODO_STATUS } = require('./todo-write-manager'
 const { CodeSearchEngine } = require('./code-search-engine');
 const { SubagentExecutor } = require('./subagent-executor');
 const { WebSearchProvider } = require('./web-search-provider');
+const MiroThinkerSearchProvider = require('./mirothinker-search-provider');
+const QCCProvider = require('./qcc-provider');
 const { CapabilityRegistry } = require('./capability-registry');
 const { MCPConfigManager, MCPServiceManager } = require('./mcp');
 const { HermesProxy } = require('./hermes-proxy');
@@ -791,6 +793,16 @@ const webSearchProvider = new WebSearchProvider({
   maxResults: parseInt(process.env.WEB_SEARCH_MAX_RESULTS) || 10
 });
 
+const miroThinkerProvider = new MiroThinkerSearchProvider({
+  apiUrl: process.env.MIROTHINKER_API_URL || 'http://localhost:8017',
+  timeout: parseInt(process.env.MIROTHINKER_TIMEOUT) || 300000
+});
+
+const qccProvider = new QCCProvider({
+  apiUrl: process.env.QCC_API_URL || 'http://localhost:8020',
+  timeout: parseInt(process.env.QCC_TIMEOUT) || 120000
+});
+
 const capabilityRegistry = new CapabilityRegistry();
 
 toolManager.codeSearchEngine = codeSearchEngine;
@@ -842,18 +854,24 @@ const mcpServiceManager = new MCPServiceManager({
 });
 
 const hermesProxy = new HermesProxy({
-  url: process.env.HERMES_API_URL || 'http://localhost:27008/v1',
+  url: process.env.HERMES_API_URL || 'http://localhost:8642/v1',
   apiKey: process.env.HERMES_API_KEY || '521321',
   model: process.env.HERMES_MODEL || ''
 });
 
 setInterval(async () => {
   const online = await hermesProxy.healthCheck();
+  const hermesClaw = CLAW_SERVERS.find(c => c.type === 'hermes');
+  if (hermesClaw) {
+    hermesClaw.connected = online;
+    hermesClaw.status = online ? 'online' : 'offline';
+  }
   if (online) {
     log('INFO', `[Hermes] 状态: 在线 - ${hermesProxy.baseUrl.replace(/\/v1$/, '')}`);
   } else {
     log('WARN', `[Hermes] 状态: 离线`);
   }
+  broadcastStatus();
 }, 30000);
 
 mcpServiceManager.initialize().then(() => {
@@ -1590,6 +1608,8 @@ async function handlePrivateChat(ws, data) {
   }
   // === 技能安装意图检测结束 ===
 
+  let fullMessage = messageContent;
+
   // === CLI 工具匹配 ===
   const skillMatch = skillsManager.testMatch(messageText);
   if (skillMatch.templates.length > 0) {
@@ -1603,9 +1623,7 @@ async function handlePrivateChat(ws, data) {
           { source: 'internal-skill', clawId, agentId }
         );
         if (result.success && result.result && result.result.stdout) {
-          if (typeof messageContent === 'string') {
-            fullMessage = `${messageContent}\n\n[CLI执行结果]:\n${result.result.stdout}\n[CLI执行结果结束]`;
-          }
+          fullMessage = `${messageContent}\n\n[CLI执行结果]:\n${result.result.stdout}\n[CLI执行结果结束]`;
           log('INFO', `[ToolManager] CLI 执行成功，输出长度: ${result.result.stdout.length}`);
         }
       } catch (err) {
@@ -1615,8 +1633,6 @@ async function handlePrivateChat(ws, data) {
   }
 
   setAgentProcessing(clawId, agentId, true, contentPreview);
-
-  let fullMessage = messageContent;
   
   const shouldPlanTodos = messageText.length > 20 && (
     messageText.includes('帮我') || 
@@ -1677,6 +1693,7 @@ async function handlePrivateChat(ws, data) {
   try {
     const history = await getHistory(clawId, agentId, chatId);
     const memoryContext = await getAgentContextWithMemory(clawId, agentId, chatId);
+    const agent = claw.agents?.find(a => a.id === agentId);
     
     if (claw.type === 'hermes') {
       log('INFO', `[私聊] 通过 Hermes: ${clawId}/${agentId}`);
@@ -1688,8 +1705,8 @@ async function handlePrivateChat(ws, data) {
         fullMessage,
         {
           history: history,
-          systemPrompt: agent.systemPrompt || '',
-          model: agent.hermesModel || undefined
+          systemPrompt: agent?.systemPrompt || '',
+          model: agent?.hermesModel || claw.model || 'qwen3.6-27b'
         },
         (chunk) => {
           fullResponse += chunk;
@@ -2117,6 +2134,8 @@ const routeHandler = registerAllRoutes({
   codeSearchEngine,
   subagentExecutor,
   webSearchProvider,
+  miroThinkerProvider,
+  qccProvider,
   capabilityRegistry,
   mcpServiceManager,
   mcpConfigManager
@@ -2152,6 +2171,34 @@ const server = http.createServer(async (req, res) => {
       res.end('Index file not found');
     }
     return;
+  }
+
+  // 🔌 检查插件路由 (优先于核心路由) - 使用Express应用实例
+  if (global.pluginApp) {
+    try {
+      // 将原生HTTP请求转换为Express兼容格式
+      await new Promise((resolve, reject) => {
+        global.pluginApp(req, res, (err) => {
+          if (err) return reject(err);
+          // 如果Express没有处理这个请求，resolve继续
+          resolve();
+        });
+      });
+      
+      // 检查响应是否已经结束（表示Express已处理）
+      if (res.writableEnded) {
+        return;
+      }
+    } catch (error) {
+      console.error('[Plugin App] Error:', error.message);
+      console.error('[Plugin App] Stack:', error.stack);
+      // 如果出错且响应未结束，返回错误
+      if (!res.writableEnded) {
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Plugin route error', details: error.message }));
+        return;
+      }
+    }
   }
 
   const handled = await routeHandler(req, res, url);
@@ -2314,3 +2361,14 @@ process.on('uncaughtException', (error) => {
 process.on('unhandledRejection', (reason, promise) => {
   log('ERROR', `未处理的 Promise 拒绝: ${reason}`);
 });
+
+// ==========================================
+// ⭐ 增量加载可选插件 (多用户 + Hermes + Admin)
+// ==========================================
+
+try {
+  require('./plugins/enhanced-auth')();
+} catch(e) {
+  console.warn('[可选] 增强插件未安装或加载失败,跳过 (不影响核心功能)');
+  console.warn('[可选] 错误详情:', e.message);
+}

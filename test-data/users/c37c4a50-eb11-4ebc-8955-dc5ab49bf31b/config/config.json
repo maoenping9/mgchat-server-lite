@@ -1,0 +1,15 @@
+{
+  "hermes": {
+    "memoryPath": "/mnt/workdata/soft/mgchat-server-lite/test-data/users/c37c4a50-eb11-4ebc-8955-dc5ab49bf31b/hermes/memory",
+    "skillsPath": "/mnt/workdata/soft/mgchat-server-lite/test-data/users/c37c4a50-eb11-4ebc-8955-dc5ab49bf31b/hermes/skills"
+  },
+  "agent": {
+    "defaultModel": "qwen3.6-27b",
+    "temperature": 0.7,
+    "maxTokens": 4096
+  },
+  "preferences": {
+    "language": "zh-CN",
+    "theme": "dark"
+  }
+}

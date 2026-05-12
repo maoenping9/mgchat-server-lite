@@ -13,12 +13,15 @@ class HermesProxy {
 
   async healthCheck() {
     try {
+      console.log('[HermesProxy] healthCheck baseUrl:', this.baseUrl);
       const response = await this._request(`${this.baseUrl}/models`, {
         method: 'GET',
         headers: this._getHeaders()
       });
-      return response.ok;
+      console.log('[HermesProxy] healthCheck response status:', response.statusCode);
+      return response.statusCode >= 200 && response.statusCode < 300;
     } catch (error) {
+      console.log('[HermesProxy] healthCheck error:', error.message);
       return false;
     }
   }
@@ -31,6 +34,8 @@ class HermesProxy {
       temperature,
       maxTokens
     } = options;
+
+    console.log('[HermesProxy] chatStream 开始:', { messageLength: message.length, historyLength: history.length, model });
 
     const messages = [];
 
@@ -48,6 +53,8 @@ class HermesProxy {
     }
 
     messages.push({ role: 'user', content: message });
+
+    console.log('[HermesProxy] 发送到API的messages数量:', messages.length);
 
     const body = {
       model,
@@ -93,11 +100,12 @@ class HermesProxy {
             try {
               const parsed = JSON.parse(data);
               const content = parsed.choices?.[0]?.delta?.content || '';
+              console.log('[HermesProxy] 收到chunk:', { contentLength: content.length, contentPreview: content.substring(0, 50) });
               if (content && typeof onChunk === 'function') {
                 onChunk(content);
               }
             } catch (e) {
-              // 忽略解析错误
+              console.log('[HermesProxy] 解析chunk失败:', e.message);
             }
           }
         }
@@ -105,6 +113,8 @@ class HermesProxy {
 
       if (typeof onDone === 'function') {
         onDone();
+      } else if (typeof onError === 'function') {
+        onError('Hermes 响应异常：未收到有效内容');
       }
 
     } catch (error) {
@@ -170,26 +180,40 @@ class HermesProxy {
       };
 
       const req = httpModule.request(reqOptions, (res) => {
+        const statusCode = res.statusCode;
+        res.ok = statusCode >= 200 && statusCode < 300;
+        res.status = statusCode;
+
         if (isStream) {
+          // 真正的流式处理：直接创建 Web ReadableStream，不缓冲
+          const { Readable } = require('stream');
+          res.body = Readable.toWeb(res);
           resolve(res);
-        } else {
-          let data = '';
-          res.on('data', (chunk) => data += chunk);
-          res.on('end', () => {
-            res.text = () => Promise.resolve(data);
-            res.json = () => {
-              try { return Promise.resolve(JSON.parse(data)); }
-              catch { return Promise.resolve(data); }
-            };
-            resolve(res);
-          });
+          return;
         }
+
+        // 非流式：收集数据后解析
+        const chunks = [];
+        res.on('data', (chunk) => chunks.push(chunk));
+        res.on('end', () => {
+          const data = Buffer.concat(chunks).toString();
+          res.text = () => Promise.resolve(data);
+          res.json = () => {
+            try { return Promise.resolve(JSON.parse(data)); }
+            catch { return Promise.resolve(data); }
+          };
+          resolve(res);
+        });
       });
 
-      req.on('error', reject);
+      req.on('error', (err) => {
+        console.log(`[HermesProxy] _request error: ${err.message}`);
+        reject(err);
+      });
       req.on('timeout', () => {
+        console.log(`[HermesProxy] _request timeout for ${url}`);
         req.destroy();
-        reject(new Error('Request timeout'));
+        reject(new Error(`Request timeout (${this.timeout}ms) for ${url}`));
       });
 
       if (options.body) {

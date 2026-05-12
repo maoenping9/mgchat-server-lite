@@ -153,39 +153,25 @@ start_openviking() {
     check_openviking_config
     
     log_info "启动 OpenViking Python 服务..."
-    
+
     # 检查 openviking 是否安装
-    if ! command -v openviking-server &> /dev/null && ! python -m openviking --help &> /dev/null 2>&1; then
-        log_warn "OpenViking 未安装，尝试使用本地源码..."
-        
-        if [ -d "$OPENVIKING_DIR" ]; then
-            cd "$OPENVIKING_DIR"
-            
-            # 检查虚拟环境
-            if [ -d "venv" ]; then
-                source venv/bin/activate
-            elif [ -d ".venv" ]; then
-                source .venv/bin/activate
-            fi
-            
-            # 后台启动服务
-            mkdir -p "$OPENVIKING_DATA_PATH"
-            cd "$OPENVIKING_DATA_PATH"
-            
-            nohup python -m openviking serve --port "$OPENVIKING_PORT" --config "$OPENVIKING_CONFIG" > openviking.log 2>&1 &
-            echo $! > /tmp/openviking.pid
-        else
-            log_error "OpenViking 未安装且本地源码不存在"
-            log_error "请运行: pip install openviking 或检查 $OPENVIKING_DIR"
-            return 1
-        fi
-    else
-        # 使用已安装的 openviking
+    if python3 -c "import openviking" 2>/dev/null; then
+        log_info "OpenViking Python 模块已安装"
+
+        # 后台启动服务
         mkdir -p "$OPENVIKING_DATA_PATH"
         cd "$OPENVIKING_DATA_PATH"
-        
-        nohup openviking-server --port "$OPENVIKING_PORT" --config "$OPENVIKING_CONFIG" > openviking.log 2>&1 &
+
+        nohup python3 -m uvicorn openviking.server.app:create_app \
+            --host 0.0.0.0 \
+            --port "$OPENVIKING_PORT" \
+            --factory \
+            > openviking.log 2>&1 &
         echo $! > /tmp/openviking.pid
+    else
+        log_error "OpenViking 未安装"
+        log_error "请运行: pip install openviking"
+        return 1
     fi
     
     # 等待服务启动
